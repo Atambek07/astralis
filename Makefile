@@ -13,15 +13,10 @@ setup:
 	$(PIP) install -r data_pipeline/requirements.txt -r backend/requirements.txt
 	npm --prefix frontend install
 
-# Собрать офлайн-бандл из data_pipeline (SQLite, JSONL, JSON)
-# и продублировать JSON/JSONL в статическое зеркало фронтенда.
+# Собрать офлайн-бандл из data_pipeline (SQLite, JSONL, JSON).
+# Бандл сам создаёт и актуализирует статическое зеркало frontend/public/data.
 data:
 	$(PY) -m data_pipeline.build_offline_bundle
-	mkdir -p frontend/public/data/provenance frontend/public/data/synthetic frontend/public/data/clinical
-	cp data_bundle/*.json data_bundle/*.jsonl frontend/public/data/
-	cp data_bundle/provenance/*.json frontend/public/data/provenance/ 2>/dev/null || true
-	cp data_bundle/synthetic/*.json frontend/public/data/synthetic/ 2>/dev/null || true
-	cp data_bundle/clinical/*.json frontend/public/data/clinical/ 2>/dev/null || true
 
 # Запустить FastAPI на порту 8000.
 backend:

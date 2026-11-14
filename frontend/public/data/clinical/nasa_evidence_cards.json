@@ -1,0 +1,521 @@
+[
+  {
+    "card_id": "EVID-CO2",
+    "title": "Why cabin CO2 matters",
+    "body_system": "RESPIRATORY_ENV",
+    "phenomenon": "Headache, fatigue, and slower cognitive responses can appear when cabin CO2 rises.",
+    "why_it_happens": "CO2 accumulates from crew metabolism and can form local pockets when ventilation is poor.",
+    "countermeasure": "Maintain ventilation, monitor ppCO2, and reduce exposure before symptoms escalate.",
+    "nasa_report_id": "OCHMO-TB-004 Rev D",
+    "source_url": "https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-004-carbon-dioxide.pdf",
+    "tags": [
+      "RESPIRATORY_ENV",
+      "DET-01"
+    ],
+    "provenance_ids": [
+      "PROV-EVID-EVID-CO2"
+    ],
+    "detector_id": "DET-01",
+    "clinical_question": "What does OCHMO-TB-004 Rev D imply for crew monitoring?",
+    "scientific_mechanism": "CO2 accumulates from crew metabolism and can form local pockets when ventilation is poor.",
+    "observed_findings": "Headache, fatigue, and slower cognitive responses can appear when cabin CO2 rises.",
+    "relevance_to_astronaut_health": "Maintain ventilation, monitor ppCO2, and reduce exposure before symptoms escalate.",
+    "applicable_metrics": [
+      "cabin_ppco2",
+      "pvt_slowest10_rt"
+    ],
+    "threshold_evidence": "See the linked NASA page or technical standard; do not infer a numeric threshold unless stated.",
+    "nasa_document_ids": [
+      "OCHMO-TB-004 Rev D"
+    ],
+    "study_ids": [],
+    "publication_title": null,
+    "publication_doi": null,
+    "publication_url": null,
+    "official_nasa_url": "https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-004-carbon-dioxide.pdf",
+    "evidence_level": "NASA_OFFICIAL_REQUIREMENT",
+    "limitations": [
+      "Evidence summary is for decision support, not a diagnosis.",
+      "Some study links are metadata-level and may not contain continuous physiology."
+    ],
+    "data_type": "NASA technical reference or peer-reviewed study",
+    "last_verified_at": "2026-11-14T00:00:00Z"
+  },
+  {
+    "card_id": "EVID-SANS",
+    "title": "Why SANS is a neuro-ocular risk",
+    "body_system": "NEURO_OCULAR_SANS",
+    "phenomenon": "Some crew members develop optic-disc changes, globe flattening, or visual symptoms.",
+    "why_it_happens": "Cephalad fluid shift and altered intracranial and intraocular pressure may contribute.",
+    "countermeasure": "Serial ocular checks, IOP monitoring, and ground review of persistent visual changes.",
+    "nasa_report_id": "NASA HRP SANS Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-spaceflight-associated-neuro-ocular-syndrome-sans/",
+    "tags": [
+      "NEURO_OCULAR_SANS",
+      "DET-03"
+    ],
+    "provenance_ids": [
+      "PROV-EVID-EVID-SANS"
+    ],
+    "detector_id": "DET-03",
+    "clinical_question": "What does NASA HRP SANS Risk imply for crew monitoring?",
+    "scientific_mechanism": "Cephalad fluid shift and altered intracranial and intraocular pressure may contribute.",
+    "observed_findings": "Some crew members develop optic-disc changes, globe flattening, or visual symptoms.",
+    "relevance_to_astronaut_health": "Serial ocular checks, IOP monitoring, and ground review of persistent visual changes.",
+    "applicable_metrics": [
+      "iop_mmhg",
+      "fluid_shift_index",
+      "sans_visual_symptoms"
+    ],
+    "threshold_evidence": "See the linked NASA page or technical standard; do not infer a numeric threshold unless stated.",
+    "nasa_document_ids": [
+      "NASA HRP SANS Risk"
+    ],
+    "study_ids": [
+      "OSD-815",
+      "OSD-816",
+      "OSD-817",
+      "OSD-818"
+    ],
+    "publication_title": null,
+    "publication_doi": null,
+    "publication_url": null,
+    "official_nasa_url": "https://www.nasa.gov/reference/risk-of-spaceflight-associated-neuro-ocular-syndrome-sans/",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Evidence summary is for decision support, not a diagnosis.",
+      "Some study links are metadata-level and may not contain continuous physiology."
+    ],
+    "data_type": "NASA technical reference or peer-reviewed study",
+    "last_verified_at": "2026-11-14T00:00:00Z"
+  },
+  {
+    "card_id": "EVID-CARDIO",
+    "title": "Why orthostatic intolerance occurs",
+    "body_system": "CARDIOVASCULAR",
+    "phenomenon": "Dizziness or presyncope can occur after standing or returning to gravity.",
+    "why_it_happens": "Blood-volume and autonomic changes reduce the cardiovascular response to posture.",
+    "countermeasure": "Orthostatic monitoring, fluid management, and prescribed exercise.",
+    "nasa_report_id": "NASA HRP Cardiovascular Adaptations Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-cardiovascular-adaptations/",
+    "tags": [
+      "CARDIOVASCULAR",
+      "DET-04"
+    ],
+    "provenance_ids": [
+      "PROV-EVID-EVID-CARDIO"
+    ],
+    "detector_id": "DET-04",
+    "clinical_question": "What does NASA HRP Cardiovascular Adaptations Risk imply for crew monitoring?",
+    "scientific_mechanism": "Blood-volume and autonomic changes reduce the cardiovascular response to posture.",
+    "observed_findings": "Dizziness or presyncope can occur after standing or returning to gravity.",
+    "relevance_to_astronaut_health": "Orthostatic monitoring, fluid management, and prescribed exercise.",
+    "applicable_metrics": [
+      "systolic_bp",
+      "hr",
+      "hrv_rmssd"
+    ],
+    "threshold_evidence": "See the linked NASA page or technical standard; do not infer a numeric threshold unless stated.",
+    "nasa_document_ids": [
+      "NASA HRP Cardiovascular Adaptations Risk"
+    ],
+    "study_ids": [],
+    "publication_title": null,
+    "publication_doi": null,
+    "publication_url": null,
+    "official_nasa_url": "https://www.nasa.gov/reference/risk-of-cardiovascular-adaptations/",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Evidence summary is for decision support, not a diagnosis.",
+      "Some study links are metadata-level and may not contain continuous physiology."
+    ],
+    "data_type": "NASA technical reference or peer-reviewed study",
+    "last_verified_at": "2026-11-14T00:00:00Z"
+  },
+  {
+    "card_id": "EVID-SLEEP",
+    "title": "Why sleep and circadian timing matter",
+    "body_system": "NEURO_BEHAVIORAL",
+    "phenomenon": "Short sleep and irregular schedules can increase reaction-time lapses.",
+    "why_it_happens": "Circadian misalignment and sleep loss impair attention and operational performance.",
+    "countermeasure": "Protect sleep, control light exposure, and monitor PVT performance.",
+    "nasa_report_id": "NASA HRP Inadequate Sleep Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-from-inadequate-sleep-and-irregular-schedules/",
+    "tags": [
+      "NEURO_BEHAVIORAL",
+      "DET-05"
+    ],
+    "provenance_ids": [
+      "PROV-EVID-EVID-SLEEP"
+    ],
+    "detector_id": "DET-05",
+    "clinical_question": "What does NASA HRP Inadequate Sleep Risk imply for crew monitoring?",
+    "scientific_mechanism": "Circadian misalignment and sleep loss impair attention and operational performance.",
+    "observed_findings": "Short sleep and irregular schedules can increase reaction-time lapses.",
+    "relevance_to_astronaut_health": "Protect sleep, control light exposure, and monitor PVT performance.",
+    "applicable_metrics": [
+      "sleep_efficiency_pct",
+      "sleep_duration_h",
+      "pvt_lapses_count"
+    ],
+    "threshold_evidence": "See the linked NASA page or technical standard; do not infer a numeric threshold unless stated.",
+    "nasa_document_ids": [
+      "NASA HRP Inadequate Sleep Risk"
+    ],
+    "study_ids": [],
+    "publication_title": null,
+    "publication_doi": null,
+    "publication_url": null,
+    "official_nasa_url": "https://www.nasa.gov/reference/risk-from-inadequate-sleep-and-irregular-schedules/",
+    "evidence_level": "PEER_REVIEWED_FINDING",
+    "limitations": [
+      "Evidence summary is for decision support, not a diagnosis.",
+      "Some study links are metadata-level and may not contain continuous physiology."
+    ],
+    "data_type": "NASA technical reference or peer-reviewed study",
+    "last_verified_at": "2026-11-14T00:00:00Z"
+  },
+  {
+    "card_id": "EVID-RAD",
+    "title": "Why space radiation is a long-term risk",
+    "body_system": "IMMUNE_MUSCULOSKELETAL",
+    "phenomenon": "GCR and SPE exposures add biological dose that is not felt immediately.",
+    "why_it_happens": "Charged particles can damage DNA and cellular structures; SPEs can produce acute dose-rate spikes.",
+    "countermeasure": "Shielding, dose tracking, EVA planning, and mission-budget review.",
+    "nasa_report_id": "NASA HRP Radiation-Induced Cancer Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-radiation-induced-cancers/",
+    "tags": [
+      "IMMUNE_MUSCULOSKELETAL",
+      "DET-06"
+    ],
+    "provenance_ids": [
+      "PROV-EVID-EVID-RAD"
+    ],
+    "detector_id": "DET-06",
+    "clinical_question": "What does NASA HRP Radiation-Induced Cancer Risk imply for crew monitoring?",
+    "scientific_mechanism": "Charged particles can damage DNA and cellular structures; SPEs can produce acute dose-rate spikes.",
+    "observed_findings": "GCR and SPE exposures add biological dose that is not felt immediately.",
+    "relevance_to_astronaut_health": "Shielding, dose tracking, EVA planning, and mission-budget review.",
+    "applicable_metrics": [
+      "radiation_dose_rate",
+      "cumulative_radiation_msv"
+    ],
+    "threshold_evidence": "See the linked NASA page or technical standard; do not infer a numeric threshold unless stated.",
+    "nasa_document_ids": [
+      "NASA HRP Radiation-Induced Cancer Risk"
+    ],
+    "study_ids": [
+      "OSD-73",
+      "OSD-410",
+      "OSD-896",
+      "OSD-897"
+    ],
+    "publication_title": null,
+    "publication_doi": null,
+    "publication_url": null,
+    "official_nasa_url": "https://www.nasa.gov/reference/risk-of-radiation-induced-cancers/",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Evidence summary is for decision support, not a diagnosis.",
+      "Some study links are metadata-level and may not contain continuous physiology."
+    ],
+    "data_type": "NASA technical reference or peer-reviewed study",
+    "last_verified_at": "2026-11-14T00:00:00Z"
+  },
+  {
+    "card_id": "EVID-IMMUNE",
+    "title": "Why immune monitoring matters",
+    "body_system": "IMMUNE_MUSCULOSKELETAL",
+    "phenomenon": "Inflammatory markers and latent-virus activity can change during and after spaceflight.",
+    "why_it_happens": "Stress, sleep disruption, and microgravity-associated immune changes may alter host defense.",
+    "countermeasure": "Trend laboratory markers, maintain infection control, and review symptoms with the ground team.",
+    "nasa_report_id": "NASA HRP Altered Immune System Responses Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-altered-immune-system-responses/",
+    "tags": [
+      "IMMUNE_MUSCULOSKELETAL",
+      "DET-05"
+    ],
+    "provenance_ids": [
+      "PROV-EVID-EVID-IMMUNE"
+    ],
+    "detector_id": "DET-05",
+    "clinical_question": "What does NASA HRP Altered Immune System Responses Risk imply for crew monitoring?",
+    "scientific_mechanism": "Stress, sleep disruption, and microgravity-associated immune changes may alter host defense.",
+    "observed_findings": "Inflammatory markers and latent-virus activity can change during and after spaceflight.",
+    "relevance_to_astronaut_health": "Trend laboratory markers, maintain infection control, and review symptoms with the ground team.",
+    "applicable_metrics": [
+      "cytokines",
+      "temperature"
+    ],
+    "threshold_evidence": "See the linked NASA page or technical standard; do not infer a numeric threshold unless stated.",
+    "nasa_document_ids": [
+      "NASA HRP Altered Immune System Responses Risk"
+    ],
+    "study_ids": [
+      "OSD-570",
+      "OSD-575",
+      "OSD-656"
+    ],
+    "publication_title": null,
+    "publication_doi": null,
+    "publication_url": null,
+    "official_nasa_url": "https://www.nasa.gov/reference/risk-of-altered-immune-system-responses/",
+    "evidence_level": "PEER_REVIEWED_FINDING",
+    "limitations": [
+      "Evidence summary is for decision support, not a diagnosis.",
+      "Some study links are metadata-level and may not contain continuous physiology."
+    ],
+    "data_type": "NASA technical reference or peer-reviewed study",
+    "last_verified_at": "2026-11-14T00:00:00Z"
+  },
+  {
+    "card_id": "EVID-MSK",
+    "title": "Why exercise protects cardiorespiratory fitness",
+    "body_system": "CARDIOVASCULAR",
+    "phenomenon": "VO2max can decline when exercise countermeasures are missed.",
+    "why_it_happens": "Unloading and reduced physical demand lower cardiovascular and musculoskeletal capacity.",
+    "countermeasure": "Maintain prescribed ARED exercise and track adherence.",
+    "nasa_report_id": "NASA HRP Reduced Fitness Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-reduced-cardiorespiratory-and-musculoskeletal-fitness/",
+    "tags": [
+      "CARDIOVASCULAR",
+      "DET-07"
+    ],
+    "provenance_ids": [
+      "PROV-EVID-EVID-MSK"
+    ],
+    "detector_id": "DET-07",
+    "clinical_question": "What does NASA HRP Reduced Fitness Risk imply for crew monitoring?",
+    "scientific_mechanism": "Unloading and reduced physical demand lower cardiovascular and musculoskeletal capacity.",
+    "observed_findings": "VO2max can decline when exercise countermeasures are missed.",
+    "relevance_to_astronaut_health": "Maintain prescribed ARED exercise and track adherence.",
+    "applicable_metrics": [
+      "vo2max_ml_kg_min",
+      "ared_exercise_completed"
+    ],
+    "threshold_evidence": "See the linked NASA page or technical standard; do not infer a numeric threshold unless stated.",
+    "nasa_document_ids": [
+      "NASA HRP Reduced Fitness Risk"
+    ],
+    "study_ids": [],
+    "publication_title": null,
+    "publication_doi": null,
+    "publication_url": null,
+    "official_nasa_url": "https://www.nasa.gov/reference/risk-of-reduced-cardiorespiratory-and-musculoskeletal-fitness/",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Evidence summary is for decision support, not a diagnosis.",
+      "Some study links are metadata-level and may not contain continuous physiology."
+    ],
+    "data_type": "NASA technical reference or peer-reviewed study",
+    "last_verified_at": "2026-11-14T00:00:00Z"
+  },
+  {
+    "card_id": "EVID-METAB",
+    "title": "Why respiratory exchange ratio is monitored",
+    "body_system": "ENDOCRINE_METABOLIC",
+    "phenomenon": "A low RQ can accompany underfeeding or metabolic stress.",
+    "why_it_happens": "RQ reflects the balance of carbohydrate and fat oxidation.",
+    "countermeasure": "Review energy intake, hydration, and exercise load with the ground team.",
+    "nasa_report_id": "NASA HRP Nutrition Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-inadequate-food-and-nutrition/",
+    "tags": [
+      "ENDOCRINE_METABOLIC",
+      "DET-07"
+    ],
+    "provenance_ids": [
+      "PROV-EVID-EVID-METAB"
+    ],
+    "detector_id": "DET-07",
+    "clinical_question": "What does NASA HRP Nutrition Risk imply for crew monitoring?",
+    "scientific_mechanism": "RQ reflects the balance of carbohydrate and fat oxidation.",
+    "observed_findings": "A low RQ can accompany underfeeding or metabolic stress.",
+    "relevance_to_astronaut_health": "Review energy intake, hydration, and exercise load with the ground team.",
+    "applicable_metrics": [
+      "respiratory_exchange_ratio"
+    ],
+    "threshold_evidence": "See the linked NASA page or technical standard; do not infer a numeric threshold unless stated.",
+    "nasa_document_ids": [
+      "NASA HRP Nutrition Risk"
+    ],
+    "study_ids": [],
+    "publication_title": null,
+    "publication_doi": null,
+    "publication_url": null,
+    "official_nasa_url": "https://www.nasa.gov/reference/risk-of-inadequate-food-and-nutrition/",
+    "evidence_level": "RESEARCH_REFERENCE",
+    "limitations": [
+      "Evidence summary is for decision support, not a diagnosis.",
+      "Some study links are metadata-level and may not contain continuous physiology."
+    ],
+    "data_type": "NASA technical reference or peer-reviewed study",
+    "last_verified_at": "2026-11-14T00:00:00Z"
+  },
+  {
+    "card_id": "EVID-BEHAV",
+    "title": "Why behavioral health is a mission risk",
+    "body_system": "NEURO_BEHAVIORAL",
+    "phenomenon": "Isolation and workload can produce stress, low mood, or conflict.",
+    "why_it_happens": "Confinement, distance from home, and sleep disruption affect psychological resilience.",
+    "countermeasure": "Private check-ins, workload adjustment, and early ground support.",
+    "nasa_report_id": "NASA HRP Behavioral Conditions and Psychiatric Disorders Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-behavioral-conditions-and-psychiatric-disorders/",
+    "tags": [
+      "NEURO_BEHAVIORAL",
+      "DET-05"
+    ],
+    "provenance_ids": [
+      "PROV-EVID-EVID-BEHAV"
+    ],
+    "detector_id": "DET-05",
+    "clinical_question": "What does NASA HRP Behavioral Conditions and Psychiatric Disorders Risk imply for crew monitoring?",
+    "scientific_mechanism": "Confinement, distance from home, and sleep disruption affect psychological resilience.",
+    "observed_findings": "Isolation and workload can produce stress, low mood, or conflict.",
+    "relevance_to_astronaut_health": "Private check-ins, workload adjustment, and early ground support.",
+    "applicable_metrics": [
+      "mood_stress_vas"
+    ],
+    "threshold_evidence": "See the linked NASA page or technical standard; do not infer a numeric threshold unless stated.",
+    "nasa_document_ids": [
+      "NASA HRP Behavioral Conditions and Psychiatric Disorders Risk"
+    ],
+    "study_ids": [],
+    "publication_title": null,
+    "publication_doi": null,
+    "publication_url": null,
+    "official_nasa_url": "https://www.nasa.gov/reference/risk-of-behavioral-conditions-and-psychiatric-disorders/",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Evidence summary is for decision support, not a diagnosis.",
+      "Some study links are metadata-level and may not contain continuous physiology."
+    ],
+    "data_type": "NASA technical reference or peer-reviewed study",
+    "last_verified_at": "2026-11-14T00:00:00Z"
+  },
+  {
+    "card_id": "EVID-BONE",
+    "title": "Why bone changes without loading",
+    "body_system": "IMMUNE_MUSCULOSKELETAL",
+    "phenomenon": "Bone density can decline during long-duration unloading.",
+    "why_it_happens": "Reduced mechanical load alters bone remodeling toward resorption.",
+    "countermeasure": "Exercise, nutrition, and clinical monitoring; no DXA value is imputed in the demo.",
+    "nasa_report_id": "NASA HRP Spaceflight-Induced Bone Changes Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-spaceflight-induced-bone-changes/",
+    "tags": [
+      "IMMUNE_MUSCULOSKELETAL",
+      "DET-07"
+    ],
+    "provenance_ids": [
+      "PROV-EVID-EVID-BONE"
+    ],
+    "detector_id": "DET-07",
+    "clinical_question": "What does NASA HRP Spaceflight-Induced Bone Changes Risk imply for crew monitoring?",
+    "scientific_mechanism": "Reduced mechanical load alters bone remodeling toward resorption.",
+    "observed_findings": "Bone density can decline during long-duration unloading.",
+    "relevance_to_astronaut_health": "Exercise, nutrition, and clinical monitoring; no DXA value is imputed in the demo.",
+    "applicable_metrics": [
+      "bone_density"
+    ],
+    "threshold_evidence": "See the linked NASA page or technical standard; do not infer a numeric threshold unless stated.",
+    "nasa_document_ids": [
+      "NASA HRP Spaceflight-Induced Bone Changes Risk"
+    ],
+    "study_ids": [],
+    "publication_title": null,
+    "publication_doi": null,
+    "publication_url": null,
+    "official_nasa_url": "https://www.nasa.gov/reference/risk-of-spaceflight-induced-bone-changes/",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Evidence summary is for decision support, not a diagnosis.",
+      "Some study links are metadata-level and may not contain continuous physiology."
+    ],
+    "data_type": "NASA technical reference or peer-reviewed study",
+    "last_verified_at": "2026-11-14T00:00:00Z"
+  },
+  {
+    "card_id": "EVID-MICROBIOME",
+    "title": "Why crew and habitat microbiomes matter",
+    "body_system": "IMMUNE_MUSCULOSKELETAL",
+    "phenomenon": "Microbial communities can shift in crew samples and on capsule surfaces.",
+    "why_it_happens": "Closed habitats, hygiene, and immune changes influence host-microbe interactions.",
+    "countermeasure": "Monitor cleaning, ventilation, and crew symptoms; interpret diversity descriptively.",
+    "nasa_report_id": "NASA HRP Host-Microorganism Interactions Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-host-microorganism-interactions/",
+    "tags": [
+      "IMMUNE_MUSCULOSKELETAL",
+      "DET-05"
+    ],
+    "provenance_ids": [
+      "PROV-EVID-EVID-MICROBIOME"
+    ],
+    "detector_id": "DET-05",
+    "clinical_question": "What does NASA HRP Host-Microorganism Interactions Risk imply for crew monitoring?",
+    "scientific_mechanism": "Closed habitats, hygiene, and immune changes influence host-microbe interactions.",
+    "observed_findings": "Microbial communities can shift in crew samples and on capsule surfaces.",
+    "relevance_to_astronaut_health": "Monitor cleaning, ventilation, and crew symptoms; interpret diversity descriptively.",
+    "applicable_metrics": [
+      "microbiome_diversity"
+    ],
+    "threshold_evidence": "See the linked NASA page or technical standard; do not infer a numeric threshold unless stated.",
+    "nasa_document_ids": [
+      "NASA HRP Host-Microorganism Interactions Risk"
+    ],
+    "study_ids": [
+      "OSD-572",
+      "OSD-573"
+    ],
+    "publication_title": null,
+    "publication_doi": null,
+    "publication_url": null,
+    "official_nasa_url": "https://www.nasa.gov/reference/risk-of-host-microorganism-interactions/",
+    "evidence_level": "PEER_REVIEWED_FINDING",
+    "limitations": [
+      "Evidence summary is for decision support, not a diagnosis.",
+      "Some study links are metadata-level and may not contain continuous physiology."
+    ],
+    "data_type": "NASA technical reference or peer-reviewed study",
+    "last_verified_at": "2026-11-14T00:00:00Z"
+  },
+  {
+    "card_id": "EVID-HYPOXIA",
+    "title": "Why oxygen saturation is monitored",
+    "body_system": "RESPIRATORY_ENV",
+    "phenomenon": "Low SpO2 can signal hypoxic exposure or a measurement problem.",
+    "why_it_happens": "Oxygen partial pressure and suit or cabin pressure determine oxygen delivery.",
+    "countermeasure": "Check the sensor, oxygen supply, and pressure; escalate sustained low readings.",
+    "nasa_report_id": "NASA HRP Hypoxia Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-hypoxia/",
+    "tags": [
+      "RESPIRATORY_ENV",
+      "DET-01"
+    ],
+    "provenance_ids": [
+      "PROV-EVID-EVID-HYPOXIA"
+    ],
+    "detector_id": "DET-01",
+    "clinical_question": "What does NASA HRP Hypoxia Risk imply for crew monitoring?",
+    "scientific_mechanism": "Oxygen partial pressure and suit or cabin pressure determine oxygen delivery.",
+    "observed_findings": "Low SpO2 can signal hypoxic exposure or a measurement problem.",
+    "relevance_to_astronaut_health": "Check the sensor, oxygen supply, and pressure; escalate sustained low readings.",
+    "applicable_metrics": [
+      "spo2"
+    ],
+    "threshold_evidence": "See the linked NASA page or technical standard; do not infer a numeric threshold unless stated.",
+    "nasa_document_ids": [
+      "NASA HRP Hypoxia Risk"
+    ],
+    "study_ids": [],
+    "publication_title": null,
+    "publication_doi": null,
+    "publication_url": null,
+    "official_nasa_url": "https://www.nasa.gov/reference/risk-of-hypoxia/",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Evidence summary is for decision support, not a diagnosis.",
+      "Some study links are metadata-level and may not contain continuous physiology."
+    ],
+    "data_type": "NASA technical reference or peer-reviewed study",
+    "last_verified_at": "2026-11-14T00:00:00Z"
+  }
+]

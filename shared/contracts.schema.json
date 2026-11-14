@@ -150,6 +150,147 @@
           "minItems": 1,
           "title": "Provenance Ids",
           "type": "array"
+        },
+        "scenario_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenario Id"
+        },
+        "anomaly_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anomaly Type"
+        },
+        "start_timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Timestamp"
+        },
+        "yellow_timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Yellow Timestamp"
+        },
+        "red_timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Red Timestamp"
+        },
+        "peak_timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peak Timestamp"
+        },
+        "recovery_timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recovery Timestamp"
+        },
+        "affected_metrics": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Metrics",
+          "type": "array"
+        },
+        "expected_triage_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TriageStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expected_trigger_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Trigger Conditions",
+          "type": "array"
+        },
+        "scenario_configuration": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenario Configuration"
+        },
+        "scientific_rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scientific Rationale"
+        },
+        "evidence_references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence References",
+          "type": "array"
         }
       },
       "required": [
@@ -522,6 +663,18 @@
       "title": "DataModality",
       "type": "string"
     },
+    "DatasetCategory": {
+      "enum": [
+        "DIRECT_HUMAN_SPACEFLIGHT",
+        "HUMAN_SPACEFLIGHT_ANALOG",
+        "SUPPORTING_BIOLOGICAL_EVIDENCE",
+        "ENVIRONMENTAL_TELEMETRY",
+        "RADIATION_EVIDENCE",
+        "OTHER_RELEVANT_RESEARCH"
+      ],
+      "title": "DatasetCategory",
+      "type": "string"
+    },
     "DetectorId": {
       "enum": [
         "DET-01",
@@ -628,6 +781,17 @@
         "CRITICAL"
       ],
       "title": "DetectorSeverity",
+      "type": "string"
+    },
+    "EvidenceLevel": {
+      "enum": [
+        "NASA_OFFICIAL_REQUIREMENT",
+        "NASA_TECHNICAL_GUIDANCE",
+        "PEER_REVIEWED_FINDING",
+        "RESEARCH_REFERENCE",
+        "PROJECT_SIMULATION_ASSUMPTION"
+      ],
+      "title": "EvidenceLevel",
       "type": "string"
     },
     "FallbackStatus": {
@@ -742,6 +906,18 @@
       "title": "ImpactForecast",
       "type": "object"
     },
+    "IngestionStatus": {
+      "enum": [
+        "DISCOVERED",
+        "CATALOGUED",
+        "DOWNLOADED",
+        "PROCESSED",
+        "REJECTED",
+        "UNAVAILABLE"
+      ],
+      "title": "IngestionStatus",
+      "type": "string"
+    },
     "LaboratoryPanel": {
       "additionalProperties": false,
       "properties": {
@@ -802,6 +978,55 @@
           "minItems": 1,
           "title": "Provenance Ids",
           "type": "array"
+        },
+        "subject_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject Id"
+        },
+        "source_study_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Study Ids",
+          "type": "array"
+        },
+        "sample_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Type"
+        },
+        "quality_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QualityStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "results_detail": {
+          "items": {
+            "$ref": "#/$defs/LaboratoryResult"
+          },
+          "title": "Results Detail",
+          "type": "array"
         }
       },
       "required": [
@@ -817,6 +1042,186 @@
         "provenance_ids"
       ],
       "title": "LaboratoryPanel",
+      "type": "object"
+    },
+    "LaboratoryResult": {
+      "additionalProperties": false,
+      "properties": {
+        "result_id": {
+          "minLength": 1,
+          "title": "Result Id",
+          "type": "string"
+        },
+        "test_name": {
+          "description": "Original analyte/test name",
+          "minLength": 1,
+          "title": "Test Name",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Normalized numeric value; null if missing",
+          "title": "Value"
+        },
+        "original_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Unmodified source value",
+          "title": "Original Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original reported unit",
+          "title": "Unit"
+        },
+        "normalized_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Documented normalized unit; null if ambiguous",
+          "title": "Normalized Unit"
+        },
+        "sample_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Type"
+        },
+        "collection_timepoint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Collection Timepoint"
+        },
+        "subject_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject Id"
+        },
+        "source_study_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Study Id"
+        },
+        "source_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source File"
+        },
+        "reference_interval_low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Interval Low"
+        },
+        "reference_interval_high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Interval High"
+        },
+        "assay_method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assay Method"
+        },
+        "quality_status": {
+          "$ref": "#/$defs/QualityStatus"
+        },
+        "provenance_id": {
+          "minLength": 1,
+          "title": "Provenance Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "result_id",
+        "test_name",
+        "value",
+        "original_value",
+        "unit",
+        "normalized_unit",
+        "quality_status",
+        "provenance_id"
+      ],
+      "title": "LaboratoryResult",
       "type": "object"
     },
     "LongTermTrajectoryPoint": {
@@ -949,6 +1354,142 @@
           },
           "minItems": 1,
           "title": "Provenance Ids",
+          "type": "array"
+        },
+        "organization": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Organization"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "document_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Version"
+        },
+        "publication_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publication Date"
+        },
+        "applicable_body_systems": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Applicable Body Systems",
+          "type": "array"
+        },
+        "relevant_metric": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relevant Metric"
+        },
+        "threshold_if_explicitly_published": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold If Explicitly Published"
+        },
+        "recommendation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recommendation"
+        },
+        "scientific_rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scientific Rationale"
+        },
+        "evidence_level": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceLevel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "applicability": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Applicability"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
           "type": "array"
         }
       },
@@ -1108,6 +1649,128 @@
             }
           ],
           "title": "Notes"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DatasetCategory"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "assay_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assay Types",
+          "type": "array"
+        },
+        "collection_timepoints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Collection Timepoints",
+          "type": "array"
+        },
+        "public_files": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Public Files"
+        },
+        "restricted_files": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Restricted Files"
+        },
+        "downloaded_files": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Downloaded Files"
+        },
+        "relevance_score": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relevance Score"
+        },
+        "scientific_relevance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scientific Relevance"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "publication_references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Publication References",
+          "type": "array"
+        },
+        "ingestion_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IngestionStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source_file_names": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source File Names",
+          "type": "array"
         }
       },
       "required": [
@@ -1187,6 +1850,189 @@
           "minItems": 1,
           "title": "Provenance Ids",
           "type": "array"
+        },
+        "detector_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detector Id"
+        },
+        "clinical_question": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clinical Question"
+        },
+        "scientific_mechanism": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scientific Mechanism"
+        },
+        "observed_findings": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Findings"
+        },
+        "relevance_to_astronaut_health": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relevance To Astronaut Health"
+        },
+        "applicable_metrics": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Applicable Metrics",
+          "type": "array"
+        },
+        "threshold_evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold Evidence"
+        },
+        "nasa_document_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Nasa Document Ids",
+          "type": "array"
+        },
+        "study_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Study Ids",
+          "type": "array"
+        },
+        "publication_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publication Title"
+        },
+        "publication_doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publication Doi"
+        },
+        "publication_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publication Url"
+        },
+        "official_nasa_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Official Nasa Url"
+        },
+        "evidence_level": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceLevel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "data_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data Type"
+        },
+        "last_verified_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Verified At"
         }
       },
       "required": [
@@ -1325,6 +2171,189 @@
             }
           ],
           "title": "Notes"
+        },
+        "study_category": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DatasetCategory"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "organism": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Organism"
+        },
+        "subject_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject Count"
+        },
+        "sample_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Count"
+        },
+        "assay_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assay Types",
+          "type": "array"
+        },
+        "available_measurements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Available Measurements",
+          "type": "array"
+        },
+        "collection_timepoints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Collection Timepoints",
+          "type": "array"
+        },
+        "file_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Count"
+        },
+        "downloaded_file_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Downloaded File Count"
+        },
+        "public_access_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Public Access Status"
+        },
+        "relevance_score": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relevance Score"
+        },
+        "scientific_relevance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scientific Relevance"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Url"
+        },
+        "publication_references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Publication References",
+          "type": "array"
+        },
+        "ingestion_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IngestionStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rejection_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rejection Reason"
         }
       },
       "required": [
@@ -1483,6 +2512,28 @@
           },
           "minItems": 1,
           "title": "Provenance Ids",
+          "type": "array"
+        },
+        "metric_statistics": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Metric Statistics",
+          "type": "array"
+        },
+        "evidence_references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence References",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
           "type": "array"
         }
       },
@@ -1757,6 +2808,241 @@
           ],
           "description": "English free-text note; null if none",
           "title": "Notes"
+        },
+        "source_publication": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Publication title, DOI, or citation; null if absent",
+          "title": "Source Publication"
+        },
+        "sample_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source sample identifier; null if absent",
+          "title": "Sample Id"
+        },
+        "measurement_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Original measurement/analyte name; null if absent",
+          "title": "Measurement Name"
+        },
+        "original_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Unit exactly as reported by the source",
+          "title": "Original Unit"
+        },
+        "normalized_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "UCUM or documented normalized unit",
+          "title": "Normalized Unit"
+        },
+        "processing_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Version of the normalization or feature routine",
+          "title": "Processing Version"
+        },
+        "generated_at_utc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When this provenance record was generated",
+          "title": "Generated At Utc"
+        },
+        "source_file_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SHA-256 of the source file, if available",
+          "title": "Source File Sha256"
+        },
+        "license_or_access_terms": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "License or public-access terms; null if unknown",
+          "title": "License Or Access Terms"
+        },
+        "download_timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ISO-8601 download time; null if not downloaded",
+          "title": "Download Timestamp"
+        },
+        "processing_timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ISO-8601 processing time; null if not processed",
+          "title": "Processing Timestamp"
+        },
+        "pipeline_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Data pipeline version that produced the record",
+          "title": "Pipeline Version"
+        },
+        "generator_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Synthetic generator name; null for real data",
+          "title": "Generator Name"
+        },
+        "generator_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Synthetic generator version; null for real data",
+          "title": "Generator Version"
+        },
+        "random_seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Deterministic seed; null for real data",
+          "title": "Random Seed"
+        },
+        "scenario_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Synthetic scenario identifier; null for real data",
+          "title": "Scenario Id"
+        },
+        "scenario_configuration": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Synthetic scenario parameters; null for real data",
+          "title": "Scenario Configuration"
+        },
+        "generation_timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ISO-8601 synthetic generation time; null for real data",
+          "title": "Generation Timestamp"
         }
       },
       "required": [
@@ -1788,10 +3074,14 @@
       "enum": [
         "VALIDATED",
         "ACCEPTED",
+        "VALID",
+        "VALID_WITH_WARNINGS",
         "SUSPECT",
         "MISSING",
+        "INVALID",
         "INVALID_UNIT",
         "INSUFFICIENT_BASELINE",
+        "UNVERIFIED",
         "NOT_ASSESSED"
       ],
       "title": "QualityStatus",
@@ -2377,6 +3667,98 @@
           },
           "minItems": 1,
           "title": "Provenance Ids",
+          "type": "array"
+        },
+        "applicable_detector_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Applicable Detector Ids",
+          "type": "array"
+        },
+        "applicable_body_systems": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Applicable Body Systems",
+          "type": "array"
+        },
+        "trigger_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Trigger Conditions",
+          "type": "array"
+        },
+        "triage_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TriageStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "immediate_actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Immediate Actions",
+          "type": "array"
+        },
+        "monitoring_instructions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Monitoring Instructions",
+          "type": "array"
+        },
+        "escalation_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Escalation Conditions",
+          "type": "array"
+        },
+        "communication_requirements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Communication Requirements",
+          "type": "array"
+        },
+        "contraindications_if_known": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contraindications If Known",
+          "type": "array"
+        },
+        "source_references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source References",
+          "type": "array"
+        },
+        "evidence_level": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceLevel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
           "type": "array"
         }
       },

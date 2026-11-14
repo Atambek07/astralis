@@ -1,0 +1,470 @@
+[
+  {
+    "guideline_id": "GUIDE-ENV-CO2",
+    "title": "Cabin carbon dioxide exposure",
+    "category": "Environmental",
+    "summary": "NASA-STD-3001 limits the average one-hour cabin CO2 partial pressure to 3 mmHg; the demo uses 7.6 mmHg as a hard RED override based on the operational flight-rule convention.",
+    "key_values": {
+      "nominal_1h_limit_mmhg": 3.0,
+      "red_override_mmhg": 7.6,
+      "sleep_warning_mmhg": 3.5
+    },
+    "threshold_source": "NASA_PUBLISHED",
+    "citation": "NASA-STD-3001 [V2 6004]; OCHMO-TB-004; ISS Flight Rule B17-5",
+    "source_url": "https://www.nasa.gov/reference/nasa-std-3001v2/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-ENV-CO2"
+    ],
+    "organization": "NASA",
+    "document_id": "NASA-STD-3001_VOL_2",
+    "document_version": "Revision F / OCHMO-TB-004 Rev D",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "RESPIRATORY_ENV",
+      "NEURO_BEHAVIORAL"
+    ],
+    "relevant_metric": "cabin_ppco2",
+    "threshold_if_explicitly_published": {
+      "nominal_1h_limit_mmhg": 3.0,
+      "red_override_mmhg": 7.6,
+      "sleep_warning_mmhg": 3.5
+    },
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "CO2 is a direct cabin environmental exposure and can degrade cognition and sleep quality.",
+    "evidence_level": "NASA_OFFICIAL_REQUIREMENT",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "Operational flight-rule thresholds may differ by vehicle and mission.",
+      "The 7.6 mmHg RED value is a project demo override, not a universal clinical limit."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-SANS",
+    "title": "Spaceflight-associated neuro-ocular syndrome (SANS)",
+    "category": "SANS",
+    "summary": "SANS is a NASA human-spaceflight risk involving ocular and intracranial changes. The demo flags IOP >= 21 mmHg or visual symptoms plus cephalad fluid shift for review.",
+    "key_values": {
+      "iop_warning_mmhg": 21.0,
+      "iop_high_mmhg": 25.0,
+      "fluid_shift_warning": 1.5
+    },
+    "threshold_source": "RESEARCH_REFERENCE",
+    "citation": "NASA HRP SANS Risk; OSDR OSD-815, OSD-816, OSD-817, OSD-818",
+    "source_url": "https://www.nasa.gov/reference/risk-of-spaceflight-associated-neuro-ocular-syndrome-sans/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-SANS"
+    ],
+    "organization": "NASA",
+    "document_id": "HRP-SANS-RISK",
+    "document_version": "Web risk summary verified 2026-11-14",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "NEURO_OCULAR_SANS"
+    ],
+    "relevant_metric": "iop_mmhg",
+    "threshold_if_explicitly_published": null,
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "Ex vivo translaminar and ocular studies support the direction of pressure and fluid-shift effects.",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "OSD-815..818 are ex vivo ocular models, not continuous astronaut IOP telemetry.",
+      "No validated individualized SANS prediction rule is claimed."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-CARDIO-ORTHO",
+    "title": "Cardiovascular adaptation and orthostatic intolerance",
+    "category": "Cardiovascular",
+    "summary": "Spaceflight cardiovascular adaptation can reduce orthostatic tolerance. The demo uses a systolic drop of 20 mmHg or a heart-rate rise of 30 bpm as a monitoring trigger.",
+    "key_values": {
+      "systolic_drop_mmhg": 20.0,
+      "hr_rise_bpm": 30.0,
+      "presyncope_systolic_mmhg": 90.0
+    },
+    "threshold_source": "RESEARCH_REFERENCE",
+    "citation": "NASA HRP Cardiovascular Adaptations Risk; NLSP DSO 463 and DSO 602",
+    "source_url": "https://www.nasa.gov/reference/risk-of-cardiovascular-adaptations/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-CARDIO-ORTHO"
+    ],
+    "organization": "NASA",
+    "document_id": "HRP-CARDIOVASCULAR-RISK",
+    "document_version": "Web risk summary verified 2026-11-14",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "CARDIOVASCULAR"
+    ],
+    "relevant_metric": "systolic_bp",
+    "threshold_if_explicitly_published": null,
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "Fluid shifts and autonomic changes can reduce blood-pressure compensation after gravitational transitions.",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "The exact trigger is a demo monitoring rule.",
+      "Orthostatic testing protocols vary."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-SLEEP",
+    "title": "Sleep loss and circadian desynchronization",
+    "category": "Sleep and circadian",
+    "summary": "The demo uses sleep efficiency below 89.2% and sleep duration below 6 hours as warning signals for circadian and fatigue risk.",
+    "key_values": {
+      "efficiency_warning_pct": 89.2,
+      "duration_warning_h": 6.0,
+      "pvt_lapses_warning": 3.0
+    },
+    "threshold_source": "RESEARCH_REFERENCE",
+    "citation": "NASA HRP Inadequate Sleep and Irregular Schedules Risk; SLEEP zsac006; PMC7515915",
+    "source_url": "https://www.nasa.gov/reference/risk-from-inadequate-sleep-and-irregular-schedules/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-SLEEP"
+    ],
+    "organization": "NASA",
+    "document_id": "HRP-SLEEP-RISK",
+    "document_version": "Web risk summary verified 2026-11-14",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "NEURO_BEHAVIORAL",
+      "ENDOCRINE_METABOLIC"
+    ],
+    "relevant_metric": "sleep_efficiency_pct",
+    "threshold_if_explicitly_published": null,
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "Sleep restriction and circadian shifts can increase PVT lapses and operational risk.",
+    "evidence_level": "PEER_REVIEWED_FINDING",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "Sleep architecture varies by individual and mission schedule.",
+      "The demo threshold is not a diagnostic criterion."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-RAD-GCR",
+    "title": "Galactic cosmic radiation (GCR) exposure",
+    "category": "Radiation",
+    "summary": "GCR is a chronic mixed-field exposure. The demo tracks cumulative dose against a 600 mSv mission planning budget that is explicitly a project simulation.",
+    "key_values": {
+      "demo_budget_msv": 600.0,
+      "demo_gcr_daily_msv": 0.48,
+      "warning_fraction": 0.8
+    },
+    "threshold_source": "PROJECT_SIMULATION",
+    "citation": "NASA HRP Radiation-Induced Cancer Risk; NASA-STD-3001 [V1 4029]",
+    "source_url": "https://www.nasa.gov/reference/risk-of-radiation-induced-cancers/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-RAD-GCR"
+    ],
+    "organization": "ASTRALIS project (NASA-informed)",
+    "document_id": "HRP-RADIATION-RISK",
+    "document_version": "Web risk summary verified 2026-11-14",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "IMMUNE_MUSCULOSKELETAL",
+      "ENDOCRINE_METABOLIC"
+    ],
+    "relevant_metric": "cumulative_radiation_msv",
+    "threshold_if_explicitly_published": null,
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "Chronic GCR exposure contributes to biological radiation risk over long missions.",
+    "evidence_level": "PROJECT_SIMULATION_ASSUMPTION",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "600 mSv is a demo ALARA planning budget, not an individualized NASA career limit.",
+      "0.48 mSv/day is a synthetic scenario value."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-RAD-SPE",
+    "title": "Solar particle event (SPE) acute exposure",
+    "category": "Radiation",
+    "summary": "An acute SPE can produce a transient high dose rate. The demo uses 1.0 mSv/h as a hard RED override and 2.0 mSv/day as a daily warning.",
+    "key_values": {
+      "acute_rate_red_msv_h": 1.0,
+      "daily_warning_msv": 2.0
+    },
+    "threshold_source": "PROJECT_SIMULATION",
+    "citation": "NASA HRP Radiation-Induced Cancer Risk; NASA-STD-3001 [V1 4029]",
+    "source_url": "https://www.nasa.gov/reference/risk-of-radiation-induced-cancers/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-RAD-SPE"
+    ],
+    "organization": "ASTRALIS project (NASA-informed)",
+    "document_id": "HRP-RADIATION-RISK",
+    "document_version": "Web risk summary verified 2026-11-14",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "IMMUNE_MUSCULOSKELETAL",
+      "ENDOCRINE_METABOLIC"
+    ],
+    "relevant_metric": "radiation_dose_rate",
+    "threshold_if_explicitly_published": null,
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "Acute dose-rate excursions require immediate operational review and shielding decisions.",
+    "evidence_level": "PROJECT_SIMULATION_ASSUMPTION",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "The exact demo threshold is not a NASA flight rule for every vehicle.",
+      "Dose-rate alone does not specify biological effect."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-IMMUNE",
+    "title": "Immune dysregulation and latent viral reactivation",
+    "category": "Immune",
+    "summary": "Spaceflight can alter immune responses and reactivate latent viruses. Laboratory cytokine trends are monitoring signals, not stand-alone diagnoses.",
+    "key_values": {},
+    "threshold_source": "RESEARCH_REFERENCE",
+    "citation": "NASA HRP Altered Immune System Responses Risk; OSDR OSD-570, OSD-575, OSD-656",
+    "source_url": "https://www.nasa.gov/reference/risk-of-altered-immune-system-responses/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-IMMUNE"
+    ],
+    "organization": "NASA",
+    "document_id": "HRP-IMMUNE-RISK",
+    "document_version": "Web risk summary verified 2026-11-14",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "IMMUNE_MUSCULOSKELETAL"
+    ],
+    "relevant_metric": "cytokines",
+    "threshold_if_explicitly_published": null,
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "Immune and inflammatory markers change with spaceflight and can accompany symptoms.",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "OSDR studies are short-duration Inspiration4 biospecimen studies.",
+      "No universal cytokine threshold is claimed."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-MSK-VO2",
+    "title": "Cardiorespiratory deconditioning and VO2max",
+    "category": "Musculoskeletal and fitness",
+    "summary": "NASA flight standards identify a minimum aerobic capacity for mission tasks. The demo uses 36.5 mL/kg/min as the flight minimum and 34 mL/kg/min as a high-severity trigger.",
+    "key_values": {
+      "flight_minimum_vo2max": 36.5,
+      "high_severity_vo2max": 34.0
+    },
+    "threshold_source": "NASA_PUBLISHED",
+    "citation": "NASA-STD-3001 [V1 4017-4020]; HRP Reduced Fitness Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-reduced-cardiorespiratory-and-musculoskeletal-fitness/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-MSK-VO2"
+    ],
+    "organization": "NASA",
+    "document_id": "NASA-STD-3001_VOL_1",
+    "document_version": "Revision C",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "CARDIOVASCULAR",
+      "IMMUNE_MUSCULOSKELETAL"
+    ],
+    "relevant_metric": "vo2max_ml_kg_min",
+    "threshold_if_explicitly_published": {
+      "flight_minimum_vo2max": 36.5,
+      "high_severity_vo2max": 34.0
+    },
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "Aerobic capacity supports EVA and emergency task performance.",
+    "evidence_level": "NASA_OFFICIAL_REQUIREMENT",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "The 0.18 per missed ARED day decline is a project simulation.",
+      "Individual responses vary."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-METAB-RQ",
+    "title": "Metabolic substrate use and respiratory exchange ratio",
+    "category": "Metabolic",
+    "summary": "A respiratory exchange ratio below 0.92 is used as a monitoring flag for underfeeding or metabolic stress in the demo.",
+    "key_values": {
+      "rq_warning": 0.92,
+      "rq_high_severity": 0.88
+    },
+    "threshold_source": "RESEARCH_REFERENCE",
+    "citation": "NASA-STD-3001 [V1 4017-4020]; HRP Reduced Fitness Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-inadequate-food-and-nutrition/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-METAB-RQ"
+    ],
+    "organization": "NASA",
+    "document_id": "HRP-NUTRITION-RISK",
+    "document_version": "Web risk summary verified 2026-11-14",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "ENDOCRINE_METABOLIC"
+    ],
+    "relevant_metric": "respiratory_exchange_ratio",
+    "threshold_if_explicitly_published": null,
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "RQ provides a non-invasive signal of substrate oxidation and energy availability.",
+    "evidence_level": "RESEARCH_REFERENCE",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "RQ is affected by recent meals, activity, and measurement conditions.",
+      "The demo threshold is not a diagnosis."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-BEHAVIORAL",
+    "title": "Behavioral health and stress",
+    "category": "Behavioral health",
+    "summary": "Isolation, confinement, and workload can increase stress and reduce sleep quality. The demo uses a mood/stress VAS as a monitoring signal, never as a diagnosis.",
+    "key_values": {
+      "stress_vas_warning": 60.0
+    },
+    "threshold_source": "PROJECT_SIMULATION",
+    "citation": "NASA HRP Behavioral Conditions and Psychiatric Disorders Risk",
+    "source_url": "https://www.nasa.gov/reference/risk-of-behavioral-conditions-and-psychiatric-disorders/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-BEHAVIORAL"
+    ],
+    "organization": "ASTRALIS project (NASA-informed)",
+    "document_id": "HRP-BEHAVIORAL-RISK",
+    "document_version": "Web risk summary verified 2026-11-14",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "NEURO_BEHAVIORAL"
+    ],
+    "relevant_metric": "mood_stress_vas",
+    "threshold_if_explicitly_published": null,
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "Behavioral symptoms can impair performance and crew coordination.",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "A single VAS is not a validated psychiatric screen.",
+      "Human review is mandatory for concerning symptoms.",
+      "The stress warning value is a demo monitoring threshold, not a diagnosis."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-BONE",
+    "title": "Spaceflight-induced bone changes",
+    "category": "Musculoskeletal",
+    "summary": "Mechanical unloading can reduce bone density and increase fracture risk. The demo tracks exercise adherence and fitness rather than claiming direct bone-density telemetry.",
+    "key_values": {},
+    "threshold_source": "NASA_PUBLISHED",
+    "citation": "NASA HRP Spaceflight-Induced Bone Changes Risk; NASA-STD-3001 [V1 4017-4020]",
+    "source_url": "https://www.nasa.gov/reference/risk-of-spaceflight-induced-bone-changes/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-BONE"
+    ],
+    "organization": "NASA",
+    "document_id": "HRP-BONE-RISK",
+    "document_version": "Web risk summary verified 2026-11-14",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "IMMUNE_MUSCULOSKELETAL"
+    ],
+    "relevant_metric": "bone_density",
+    "threshold_if_explicitly_published": {},
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "Bone remodeling changes during unloading and recovery.",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "No bone DXA telemetry is available in the demo bundle.",
+      "Bone-density values remain missing rather than imputed."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-MICROBIOME",
+    "title": "Host-microorganism interactions",
+    "category": "Microbiome",
+    "summary": "Crew and habitat microbiomes can change during spaceflight. The demo includes real OSDR microbiome datasets and derived diversity summaries, but no clinical diagnosis.",
+    "key_values": {},
+    "threshold_source": "RESEARCH_REFERENCE",
+    "citation": "NASA HRP Host-Microorganism Interactions Risk; OSDR OSD-572 and OSD-573",
+    "source_url": "https://www.nasa.gov/reference/risk-of-host-microorganism-interactions/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-MICROBIOME"
+    ],
+    "organization": "NASA",
+    "document_id": "HRP-MICROBIOME-RISK",
+    "document_version": "Web risk summary verified 2026-11-14",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "IMMUNE_MUSCULOSKELETAL"
+    ],
+    "relevant_metric": "microbiome_diversity",
+    "threshold_if_explicitly_published": null,
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "Microbial community shifts can affect host health and habitat cleanliness.",
+    "evidence_level": "RESEARCH_REFERENCE",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "Shannon diversity is descriptive, not a diagnostic threshold.",
+      "Short-duration mission samples only."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-HYPOXIA",
+    "title": "Hypoxia and oxygen saturation",
+    "category": "Environmental",
+    "summary": "The demo uses SpO2 below 95% as a warning and below 92% as a hard RED override for immediate review.",
+    "key_values": {
+      "spo2_warning_pct": 95.0,
+      "spo2_red_pct": 92.0
+    },
+    "threshold_source": "PROJECT_SIMULATION",
+    "citation": "NASA HRP Hypoxia Risk; NASA-STD-3001 [V2 6003]",
+    "source_url": "https://www.nasa.gov/reference/risk-of-hypoxia/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-HYPOXIA"
+    ],
+    "organization": "ASTRALIS project (NASA-informed)",
+    "document_id": "HRP-HYPOXIA-RISK",
+    "document_version": "Web risk summary verified 2026-11-14",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "RESPIRATORY_ENV"
+    ],
+    "relevant_metric": "spo2",
+    "threshold_if_explicitly_published": null,
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "Low oxygen saturation can indicate hypoxic exposure or measurement artifact.",
+    "evidence_level": "PROJECT_SIMULATION_ASSUMPTION",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "Pulse oximetry can be inaccurate in poor perfusion or motion.",
+      "The demo thresholds are not a clinical treatment algorithm."
+    ]
+  },
+  {
+    "guideline_id": "GUIDE-DECOMPRESSION",
+    "title": "Decompression sickness risk",
+    "category": "Environmental",
+    "summary": "Pressure changes during EVA can cause decompression sickness. The demo does not model bubble physics; it only preserves the NASA risk reference.",
+    "key_values": {},
+    "threshold_source": "NASA_PUBLISHED",
+    "citation": "NASA HRP Decompression Sickness Risk; NASA-STD-3001 [V2 6006-6009]",
+    "source_url": "https://www.nasa.gov/reference/risk-of-decompression-sickness/",
+    "provenance_ids": [
+      "PROV-DOC-GUIDE-DECOMPRESSION"
+    ],
+    "organization": "NASA",
+    "document_id": "HRP-DECOMPRESSION-RISK",
+    "document_version": "Web risk summary verified 2026-11-14",
+    "publication_date": null,
+    "applicable_body_systems": [
+      "RESPIRATORY_ENV",
+      "IMMUNE_MUSCULOSKELETAL"
+    ],
+    "relevant_metric": "pressure",
+    "threshold_if_explicitly_published": {},
+    "recommendation": "Use as a monitoring and escalation reference; a flight surgeon retains clinical authority.",
+    "scientific_rationale": "Rapid pressure reduction can produce inert-gas bubbles.",
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "applicability": "Offline decision support for a non-medical crew and ground team.",
+    "limitations": [
+      "No EVA decompression model is implemented in SPEC 1.",
+      "Clinical management requires a flight surgeon."
+    ]
+  }
+]

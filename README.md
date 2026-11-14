@@ -25,6 +25,24 @@ Business logic and the full UI are intentionally **not** implemented yet. SPEC 1
 
 ---
 
+## 1A. What Is Implemented in SPEC 1
+
+SPEC 1 now builds the scientific, traceable offline data foundation:
+
+- automated OSDR discovery, transparent 100-point ranking, and explicit rejection records;- verification of all seven Inspiration4 studies plus public file indexes;
+- selected small public NASA files preserved under `data_bundle/raw/nasa/` with SHA-256 and source URLs;
+- real OSDR laboratory extraction from CBC, CMP, multiplex, and urine panels;
+- NASA-derived species-level microbiome Shannon diversity from OSD-572;
+- deterministic synthetic 1-Hz stream, 180-day series, anomaly scenarios, and lab panels;
+- Phase 1 and Phase 2 baselines computed from the daily records;
+- SQLite, provenance manifest, study catalog, dataset registry, quality/ingestion reports, and frontend static mirror;
+- schema validation for every contract-bearing JSON artifact;
+- explicit `NONE`/`CACHE_FALLBACK`/`SYNTHETIC_FALLBACK`/`UNAVAILABLE` reporting.
+
+SPEC 2 business logic and SPEC 3 UI are still not implemented.
+
+---
+
 ## 2. Architecture
 
 ```text
@@ -228,15 +246,22 @@ make backend
 make frontend
 ```
 
+`make data` runs `python -m data_pipeline.build_offline_bundle`, which also refreshes the static mirror under `frontend/public/data/`. To rebuild from cached OSDR metadata without network:
+
+```bash
+ASTRALIS_OFFLINE_DATA=1 python -m data_pipeline.build_offline_bundle
+```
+
 `data_bundle/` preserves:
 
-- original public NASA files where redistribution is permitted (`raw/nasa/`);
-- processed datasets (`processed/`);
-- provenance manifests, study catalog, and dataset registry (`provenance/`);
-- validated baselines;
+- selected original public NASA files with checksums (`raw/nasa/`);
+- real processed lab and microbiome derivatives (`processed/`);
+- provenance manifest, study catalog, dataset registry, data dictionary, and publications (`provenance/`);
+- baselines;
 - synthetic demo scenarios and generation configuration (`synthetic/`);
-- NASA evidence cards and clinical reference materials (`clinical/`);
-- SQLite, stream, daily series, anomaly manifest, and bundle manifest.
+- NASA evidence cards, guidelines, protocols, and synthetic lab panels (`clinical/`);
+- SQLite, stream, daily series, anomaly manifest, and bundle manifest;
+- download, ingestion, and quality reports (`manifests/`).
 
 Fallback behavior is explicit:
 
@@ -309,10 +334,12 @@ Useful Make targets: `setup`, `data`, `backend`, `frontend`, `test`, `dev`.
 - Pydantic <-> JSON Schema fields: exact for all 17 contracts.
 - TypeScript <-> Python fields and enum values: exact (structural parity test).
 - 17 representative contract samples: valid.
-- Structural test suite: 22 passing tests.
 - FastAPI import: successful; 27 registered routes (23 `/api` endpoints plus docs/openapi).
 - Python modules: compile cleanly.
 - TypeScript: strict `tsc --noEmit` passes; `vite build` succeeds.
+- SPEC 1 bundle tests: 19 passing tests in `tests/test_data_bundle.py`.
+- Current bundle: 7,200 stream ticks; 360 daily records; 4 baselines; 4 anomalies; 23,174 real lab values in 133 real panel groupings; 31,339 provenance records; `fallback_status = NONE`; no schema validation errors.
+- SPEC 1 readiness: `READY_WITH_LIMITATIONS` (see `data_bundle/manifests/spec1_readiness_report.json`).
 - Frontend test runner: configured with `--passWithNoTests` until SPEC 3 adds browser tests.
 
 Frontend dependencies are installed. Re-run `npm install` in `frontend/` only after dependency changes.
@@ -321,11 +348,14 @@ Frontend dependencies are installed. Re-run `npm install` in `frontend/` only af
 
 ## 12. Limitations and Risks
 
-- SPEC 1-3 are not implemented in this repository state.
-- Inspiration4 studies are molecular/lab datasets, not continuous mission telemetry.
-- File-level verification, units, timepoints, and redistribution permissions for OSDR datasets remain pending.
-- Public OSDR S3 bucket details must be confirmed from metadata/config; no bucket name is assumed.
+- SPEC 2 and SPEC 3 are not implemented in this repository state.
+- Inspiration4 studies are molecular/lab datasets, not continuous mission telemetry; `continuous_telemetry_available` remains `null` in metadata-level study records.
+- The selected NASA evidence contains no continuous physiological telemetry; all physiological stream and daily values are explicitly `SYNTHETIC`.
+- Discovery is OSDR-only. Non-OSDR repositories such as GEO, LTSA, and TechPort were not searched in this run.
+- Large raw omics files (FASTQ/BAM/video/raw matrices) were intentionally not downloaded.
+- OSD-977, OSD-968, OSD-898, and OSD-989 were inspected and rejected as DET-06 radiation evidence; supporting radiation evidence uses OSD-73, OSD-410, OSD-896, and OSD-897 instead.
 - The MFI, IMPACT, SANS, and radiation-budget thresholds are demo configuration, not individualized clinical limits.
+- Some real OSDR laboratory values have unknown or nonstandard units; they are flagged rather than converted.
 - The backend and frontend engines must still prove numerical parity with golden fixtures.
 - Offline operation depends on a successfully prepared bundle and reported cache/fallback status.
 

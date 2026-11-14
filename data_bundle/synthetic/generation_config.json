@@ -1,0 +1,152 @@
+{
+  "generated_at_utc": "2026-11-14T10:40:17Z",
+  "seed": 20260501,
+  "daily": {
+    "generator_name": "astralis-daily-generator",
+    "generator_version": "astralis-daily-1.0.0",
+    "seed": 20260501,
+    "start_utc": "2026-04-22T08:00:00Z",
+    "days": 180,
+    "astronaut_ids": [
+      "A1",
+      "A2"
+    ],
+    "phase_1_days": [
+      1,
+      14
+    ],
+    "phase_2_days": [
+      15,
+      180
+    ],
+    "radiation_model": {
+      "gcr_daily_msv": 0.48,
+      "spe_day": 120,
+      "solar_particle_event_msv": 3.3,
+      "mission_budget_msv": 600.0,
+      "note": "600 mSv is a project demo planning budget, not an individualized NASA career limit."
+    },
+    "vo2max_model": {
+      "initial_a1": 44.0,
+      "initial_a2": 43.0,
+      "decline_per_missed_ared_day": 0.18,
+      "ared_adherence_a1": 0.72,
+      "ared_adherence_a2": 0.96,
+      "flight_minimum": 36.5
+    },
+    "source_type": "SYNTHETIC",
+    "scenario_id": "SYNTH-180D-PHASE-TRANSITION",
+    "notes": "Synthetic demo crew; not real NASA astronauts and not continuous NASA telemetry."
+  },
+  "stream": {
+    "generator_name": "astralis-stream-generator",
+    "generator_version": "astralis-stream-1.0.0",
+    "seed": 20260501,
+    "duration_minutes": 60,
+    "frequency_hz": 1,
+    "ticks_per_astronaut": 3600,
+    "total_ticks": 7200,
+    "start_utc": "2026-05-01T08:00:00Z",
+    "mission_day": 10,
+    "mission_phase": "PHASE_1_ACUTE_ADAPTATION",
+    "crew_ids": [
+      "A1",
+      "A2"
+    ],
+    "anomaly_windows": [
+      {
+        "anomaly_id": "ANOM-A1-01",
+        "detector_id": "DET-01",
+        "label": "Hypercapnic Cabin & Nocturnal Pocket",
+        "start_minute": 8,
+        "end_minute": 18,
+        "target_systems": [
+          "RESPIRATORY_ENV",
+          "NEURO_BEHAVIORAL"
+        ]
+      },
+      {
+        "anomaly_id": "ANOM-A1-02",
+        "detector_id": "DET-03",
+        "label": "SANS Neuro-Ocular & Cephalad Fluid Shift",
+        "start_minute": 22,
+        "end_minute": 32,
+        "target_systems": [
+          "NEURO_OCULAR_SANS"
+        ]
+      },
+      {
+        "anomaly_id": "ANOM-A1-03",
+        "detector_id": "DET-05",
+        "label": "Circadian Slam-Shift & Hypnotic Residual",
+        "start_minute": 36,
+        "end_minute": 46,
+        "target_systems": [
+          "NEURO_BEHAVIORAL",
+          "ENDOCRINE_METABOLIC"
+        ]
+      },
+      {
+        "anomaly_id": "ANOM-A1-04",
+        "detector_id": "DET-06",
+        "label": "SPE Acute Radiation & GCR Biological Impact",
+        "start_minute": 48,
+        "end_minute": 56,
+        "target_systems": [
+          "IMMUNE_MUSCULOSKELETAL",
+          "ENDOCRINE_METABOLIC"
+        ]
+      }
+    ],
+    "source_type": "SYNTHETIC",
+    "scenario_id": "SYNTH-STREAM-60M-A1-ANOMALIES",
+    "notes": "Synthetic demo crew; not real NASA astronauts and not NASA telemetry."
+  },
+  "lab_panels": {
+    "generator": "astralis-lab-generator",
+    "version": "astralis-lab-1.0.0",
+    "seed": 20260501,
+    "days": [
+      1,
+      30,
+      90,
+      180
+    ],
+    "source_type": "SYNTHETIC"
+  },
+  "crew": [
+    {
+      "astronaut_id": "A1",
+      "display_name": "Commander A1",
+      "mission_role": "Commander",
+      "age": 38,
+      "sex": "FEMALE",
+      "height_cm": 168.0,
+      "mass_kg": 61.0,
+      "mission_name": "ASTRALIS Demo Mission LEO-180",
+      "mission_duration_days": 180,
+      "is_control": false,
+      "source_type": "SYNTHETIC",
+      "provenance_ids": [
+        "PROV-SYN-ASTRONAUT-A1"
+      ]
+    },
+    {
+      "astronaut_id": "A2",
+      "display_name": "Mission Specialist A2",
+      "mission_role": "Mission Specialist",
+      "age": 41,
+      "sex": "MALE",
+      "height_cm": 180.0,
+      "mass_kg": 78.0,
+      "mission_name": "ASTRALIS Demo Mission LEO-180",
+      "mission_duration_days": 180,
+      "is_control": true,
+      "source_type": "SYNTHETIC",
+      "provenance_ids": [
+        "PROV-SYN-ASTRONAUT-A2"
+      ]
+    }
+  ],
+  "synthetic_disclaimer": "All A1/A2 records are fictional demo data and are never NASA_REAL."
+}

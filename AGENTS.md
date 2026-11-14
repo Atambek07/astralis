@@ -231,6 +231,28 @@ The canonical field lists live in exactly three places and must stay identical:
 | `FallbackStatus` | `NONE`, `CACHE_FALLBACK`, `SYNTHETIC_FALLBACK`, `UNAVAILABLE` |
 | `DataModality` | `CONTINUOUS_TELEMETRY`, `DAILY_AGGREGATE`, `LAB_PANEL`, `OMICS`, `MICROBIOME`, `ENVIRONMENTAL`, `RADIATION`, `QUESTIONNAIRE`, `IMAGING`, `OTHER` |
 
+### 6.1A SPEC 1 Documented Contract Extensions
+
+SPEC 1 required finer-grained data-quality and catalog evidence than the original SPEC 0 table. These extensions were made explicitly, with Pydantic, TypeScript, and `shared/contracts.schema.json` updated together:
+
+| Enum / record | Added values or fields |
+| --- | --- |
+| `QualityStatus` | `VALID`, `VALID_WITH_WARNINGS`, `UNVERIFIED`, `INVALID` (in addition to the SPEC 0 values) |
+| `DatasetCategory` | `DIRECT_HUMAN_SPACEFLIGHT`, `HUMAN_SPACEFLIGHT_ANALOG`, `SUPPORTING_BIOLOGICAL_EVIDENCE`, `ENVIRONMENTAL_TELEMETRY`, `RADIATION_EVIDENCE`, `OTHER_RELEVANT_RESEARCH` |
+| `IngestionStatus` | `DISCOVERED`, `CATALOGUED`, `DOWNLOADED`, `PROCESSED`, `REJECTED`, `UNAVAILABLE` |
+| `EvidenceLevel` | `NASA_OFFICIAL_REQUIREMENT`, `NASA_TECHNICAL_GUIDANCE`, `PEER_REVIEWED_FINDING`, `RESEARCH_REFERENCE`, `PROJECT_SIMULATION_ASSUMPTION` |
+| `ProvenanceRecord` | optional source/publication, sample, unit, processing, generation, checksum, license, and synthetic-generator fields |
+| `NasaStudyRecord` | optional category, organism, subject/sample/assay counts, relevance score, limitations, source URL, publications, ingestion status, and rejection reason |
+| `NasaDatasetRecord` | optional category, assay types, timepoints, public/restricted/downloaded file counts, relevance score, limitations, publications, ingestion status, and source file names |
+| `PhaseBaseline` | optional metric-level statistics, evidence references, and limitations |
+| `AnomalyManifestEntry` | optional scenario timing, expected triage status, configuration, rationale, and evidence references |
+| `NasaEvidenceCard` | optional detector link, clinical question, mechanism, findings, applicability, threshold evidence, publication traceability, evidence level, and limitations |
+| `TriageProtocol` | optional detector/body-system applicability, trigger/action/monitoring/escalation details, evidence level, and limitations |
+| `MedicalGuideline` | optional organization/document traceability, applicable systems, threshold values, recommendation, rationale, evidence level, applicability, and limitations |
+| `LaboratoryPanel` / new `LaboratoryResult` | optional subject, source studies, sample type, quality status, and per-result normalized values with original units and provenance |
+
+All added fields are optional with defaults where possible, so existing SPEC 0 sample records remain valid. No required field was removed or renamed.
+
 ### 6.2 Core Records
 
 - `StreamTick`: `timestamp`, `mission_day`, `mission_phase`, `astronaut_id`, `source_type`, `hr`, `hrv_rmssd`, `spo2`, `systolic_bp`, `diastolic_bp`, `temp_c`, `resp_rate`, `cabin_ppco2`, `radiation_dose_rate`, `iop_mmhg`, `pvt_slowest10_rt`, `provenance_ids`.
@@ -729,3 +751,4 @@ Append-only. Format: `YYYY-MM-DD - agent - status - notes`.
 - `2026-11-14 - Architect (SPEC 0) - COMPLETE - Monorepo scaffolded; contracts locked in schemas.py, health.ts, contracts.schema.json; AGENTS.md ready for SPEC 1.`
 - `2026-11-14 - Architect (SPEC 0 correction) - COMPLETE - Added NASA data-first architecture, OSDR connectors/discovery/ingestion/processing/provenance stubs, provenance and source-classification contracts, verified seven Inspiration4 study references, synthetic transparency, baseline/model validation fields, medical-safety states, offline bundle layout, and ownership boundaries.`
 - `2026-11-14 - Architect (SPEC 0 validation) - COMPLETE - Regenerated contracts.schema.json from Pydantic; verified Python/JSON/TypeScript field and enum parity; 22 structural contract tests pass; all 17 contract samples validate; FastAPI imports with 27 registered routes (23 API endpoints); strict TypeScript check and Vite production build pass. SPEC 1 has not been started.`
+- `2026-11-14 - Data-agent (SPEC 1) - COMPLETE - Implemented NASA-first offline bundle: OSDR API/file/search connectors with cache fallback; automated discovery with 71 accepted and 8 explicitly rejected studies; selected public files preserved with SHA-256; real OSDR CBC/CMP/multiplex/urine extraction (23,174 values in 133 real panel groupings); NASA-derived microbiome Shannon diversity (327 valid samples); deterministic 7,200-tick stream, 360 daily records, 4 baselines, 4 anomalies, 24 synthetic lab panels; SQLite with required tables/indexes and integrity_check ok; provenance manifest with 31,339 records; guidelines/protocols/evidence cards/radiation audit; quality and ingestion reports; frontend static mirror. Extended contracts with documented optional quality/catalog/evidence/generator fields and regenerated Pydantic/TypeScript/JSON Schema together. Bundle tests: 19 passed. Fallback status: NONE. Readiness: READY_WITH_LIMITATIONS. Limitations: OSDR-only discovery, no continuous NASA telemetry, large raw omics intentionally not downloaded.`

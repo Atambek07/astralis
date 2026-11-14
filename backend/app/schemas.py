@@ -115,14 +115,22 @@ class SourceType(str, Enum):
 
 
 class QualityStatus(str, Enum):
-    """Статус качества измерения или производного признака."""
+    """Статус качества измерения или производного признака.
+
+    VALID / VALID_WITH_WARNINGS / UNVERIFIED добавлены для ETL SPEC 1.
+    Они не отменяют существующие статусы, а описывают качество источника.
+    """
 
     VALIDATED = "VALIDATED"
     ACCEPTED = "ACCEPTED"
+    VALID = "VALID"
+    VALID_WITH_WARNINGS = "VALID_WITH_WARNINGS"
     SUSPECT = "SUSPECT"
     MISSING = "MISSING"
+    INVALID = "INVALID"
     INVALID_UNIT = "INVALID_UNIT"
     INSUFFICIENT_BASELINE = "INSUFFICIENT_BASELINE"
+    UNVERIFIED = "UNVERIFIED"
     NOT_ASSESSED = "NOT_ASSESSED"
 
 
@@ -167,6 +175,38 @@ class DataModality(str, Enum):
     QUESTIONNAIRE = "QUESTIONNAIRE"
     IMAGING = "IMAGING"
     OTHER = "OTHER"
+
+
+class DatasetCategory(str, Enum):
+    """Научная роль набора данных в каталоге ASTRALIS."""
+
+    DIRECT_HUMAN_SPACEFLIGHT = "DIRECT_HUMAN_SPACEFLIGHT"
+    HUMAN_SPACEFLIGHT_ANALOG = "HUMAN_SPACEFLIGHT_ANALOG"
+    SUPPORTING_BIOLOGICAL_EVIDENCE = "SUPPORTING_BIOLOGICAL_EVIDENCE"
+    ENVIRONMENTAL_TELEMETRY = "ENVIRONMENTAL_TELEMETRY"
+    RADIATION_EVIDENCE = "RADIATION_EVIDENCE"
+    OTHER_RELEVANT_RESEARCH = "OTHER_RELEVANT_RESEARCH"
+
+
+class IngestionStatus(str, Enum):
+    """Статус обработки исследования или набора данных."""
+
+    DISCOVERED = "DISCOVERED"
+    CATALOGUED = "CATALOGUED"
+    DOWNLOADED = "DOWNLOADED"
+    PROCESSED = "PROCESSED"
+    REJECTED = "REJECTED"
+    UNAVAILABLE = "UNAVAILABLE"
+
+
+class EvidenceLevel(str, Enum):
+    """Уровень доказательности ссылки, без повышения статуса источника."""
+
+    NASA_OFFICIAL_REQUIREMENT = "NASA_OFFICIAL_REQUIREMENT"
+    NASA_TECHNICAL_GUIDANCE = "NASA_TECHNICAL_GUIDANCE"
+    PEER_REVIEWED_FINDING = "PEER_REVIEWED_FINDING"
+    RESEARCH_REFERENCE = "RESEARCH_REFERENCE"
+    PROJECT_SIMULATION_ASSUMPTION = "PROJECT_SIMULATION_ASSUMPTION"
 
 
 # ---------------------------------------------------------------------------
@@ -214,6 +254,26 @@ class ProvenanceRecord(ContractModel):
     derived_from: list[str] = Field(..., description="Parent provenance IDs for derived features")
     source_verified_utc: str | None = Field(..., description="When the source record was last verified; null if unknown")
     notes: str | None = Field(..., description="English free-text note; null if none")
+
+    # Расширение SPEC 1: сохраняем исходные единицы и полный путь обработки.
+    source_publication: str | None = Field(default=None, description="Publication title, DOI, or citation; null if absent")
+    sample_id: str | None = Field(default=None, description="Source sample identifier; null if absent")
+    measurement_name: str | None = Field(default=None, description="Original measurement/analyte name; null if absent")
+    original_unit: str | None = Field(default=None, description="Unit exactly as reported by the source")
+    normalized_unit: str | None = Field(default=None, description="UCUM or documented normalized unit")
+    processing_version: str | None = Field(default=None, description="Version of the normalization or feature routine")
+    generated_at_utc: str | None = Field(default=None, description="When this provenance record was generated")
+    source_file_sha256: str | None = Field(default=None, description="SHA-256 of the source file, if available")
+    license_or_access_terms: str | None = Field(default=None, description="License or public-access terms; null if unknown")
+    download_timestamp: str | None = Field(default=None, description="ISO-8601 download time; null if not downloaded")
+    processing_timestamp: str | None = Field(default=None, description="ISO-8601 processing time; null if not processed")
+    pipeline_version: str | None = Field(default=None, description="Data pipeline version that produced the record")
+    generator_name: str | None = Field(default=None, description="Synthetic generator name; null for real data")
+    generator_version: str | None = Field(default=None, description="Synthetic generator version; null for real data")
+    random_seed: int | None = Field(default=None, description="Deterministic seed; null for real data")
+    scenario_id: str | None = Field(default=None, description="Synthetic scenario identifier; null for real data")
+    scenario_configuration: dict[str, object] | None = Field(default=None, description="Synthetic scenario parameters; null for real data")
+    generation_timestamp: str | None = Field(default=None, description="ISO-8601 synthetic generation time; null for real data")
 
 
 class ProvenanceManifest(ContractModel):
@@ -343,6 +403,25 @@ class NasaStudyRecord(ContractModel):
     last_verified_utc: str | None
     notes: str | None
 
+    # Каталожные поля SPEC 1. None означает "не опубликовано в источнике".
+    study_category: DatasetCategory | None = None
+    organism: str | None = None
+    subject_count: Annotated[int, Field(ge=0)] | None = None
+    sample_count: Annotated[int, Field(ge=0)] | None = None
+    assay_types: list[str] = Field(default_factory=list)
+    available_measurements: list[str] = Field(default_factory=list)
+    collection_timepoints: list[str] = Field(default_factory=list)
+    file_count: Annotated[int, Field(ge=0)] | None = None
+    downloaded_file_count: Annotated[int, Field(ge=0)] | None = None
+    public_access_status: str | None = None
+    relevance_score: Annotated[float, Field(ge=0.0, le=100.0)] | None = None
+    scientific_relevance: str | None = None
+    limitations: list[str] = Field(default_factory=list)
+    source_url: str | None = None
+    publication_references: list[str] = Field(default_factory=list)
+    ingestion_status: IngestionStatus | None = None
+    rejection_reason: str | None = None
+
 
 class NasaDatasetRecord(ContractModel):
     """Проверяемая запись набора данных внутри исследования OSDR."""
@@ -362,6 +441,20 @@ class NasaDatasetRecord(ContractModel):
     last_verified_utc: str | None
     continuous_telemetry: bool | None
     notes: str | None
+
+    # Расширение каталога SPEC 1.
+    category: DatasetCategory | None = None
+    assay_types: list[str] = Field(default_factory=list)
+    collection_timepoints: list[str] = Field(default_factory=list)
+    public_files: Annotated[int, Field(ge=0)] | None = None
+    restricted_files: Annotated[int, Field(ge=0)] | None = None
+    downloaded_files: Annotated[int, Field(ge=0)] | None = None
+    relevance_score: Annotated[float, Field(ge=0.0, le=100.0)] | None = None
+    scientific_relevance: str | None = None
+    limitations: list[str] = Field(default_factory=list)
+    publication_references: list[str] = Field(default_factory=list)
+    ingestion_status: IngestionStatus | None = None
+    source_file_names: list[str] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -402,6 +495,12 @@ class PhaseBaseline(ContractModel):
     model_version: str = Field(..., min_length=1)
     threshold_source: ThresholdSource
     provenance_ids: list[str] = Field(..., min_length=1)
+
+    # Расширение SPEC 1: per-metric statistics сохраняют null там, где
+    # опубликованных данных недостаточно, вместо выдуманных значений.
+    metric_statistics: list[dict[str, object]] = Field(default_factory=list)
+    evidence_references: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -598,6 +697,21 @@ class AnomalyManifestEntry(ContractModel):
     source_type: SourceType
     provenance_ids: list[str] = Field(..., min_length=1)
 
+    # Расширение SPEC 1: сценарий и ожидаемая реакция детекторов.
+    scenario_id: str | None = None
+    anomaly_type: str | None = None
+    start_timestamp: str | None = None
+    yellow_timestamp: str | None = None
+    red_timestamp: str | None = None
+    peak_timestamp: str | None = None
+    recovery_timestamp: str | None = None
+    affected_metrics: list[str] = Field(default_factory=list)
+    expected_triage_status: TriageStatus | None = None
+    expected_trigger_conditions: list[str] = Field(default_factory=list)
+    scenario_configuration: dict[str, object] | None = None
+    scientific_rationale: str | None = None
+    evidence_references: list[str] = Field(default_factory=list)
+
 
 class NasaEvidenceCard(ContractModel):
     """Карточка "Why This Happens in Space" с точной ссылкой на отчёт NASA."""
@@ -613,6 +727,25 @@ class NasaEvidenceCard(ContractModel):
     tags: list[str]
     provenance_ids: list[str] = Field(..., min_length=1)
 
+    # Расширение SPEC 1: связь с детектором и прозрачная доказательная база.
+    detector_id: str | None = None
+    clinical_question: str | None = None
+    scientific_mechanism: str | None = None
+    observed_findings: str | None = None
+    relevance_to_astronaut_health: str | None = None
+    applicable_metrics: list[str] = Field(default_factory=list)
+    threshold_evidence: str | None = None
+    nasa_document_ids: list[str] = Field(default_factory=list)
+    study_ids: list[str] = Field(default_factory=list)
+    publication_title: str | None = None
+    publication_doi: str | None = None
+    publication_url: str | None = None
+    official_nasa_url: str | None = None
+    evidence_level: EvidenceLevel | None = None
+    limitations: list[str] = Field(default_factory=list)
+    data_type: str | None = None
+    last_verified_at: str | None = None
+
 
 class TriageProtocol(ContractModel):
     """Пошаговый протокол стабилизации для немадицинского экипажа."""
@@ -625,6 +758,20 @@ class TriageProtocol(ContractModel):
     escalate_if: list[str]
     citation: str = Field(..., min_length=1, description="NASA source identifier")
     provenance_ids: list[str] = Field(..., min_length=1)
+
+    # Расширение SPEC 1: structured protocol fields for offline triage UI.
+    applicable_detector_ids: list[str] = Field(default_factory=list)
+    applicable_body_systems: list[str] = Field(default_factory=list)
+    trigger_conditions: list[str] = Field(default_factory=list)
+    triage_status: TriageStatus | None = None
+    immediate_actions: list[str] = Field(default_factory=list)
+    monitoring_instructions: list[str] = Field(default_factory=list)
+    escalation_conditions: list[str] = Field(default_factory=list)
+    communication_requirements: list[str] = Field(default_factory=list)
+    contraindications_if_known: list[str] = Field(default_factory=list)
+    source_references: list[str] = Field(default_factory=list)
+    evidence_level: EvidenceLevel | None = None
+    limitations: list[str] = Field(default_factory=list)
 
 
 class MedicalGuideline(ContractModel):
@@ -643,6 +790,41 @@ class MedicalGuideline(ContractModel):
     source_url: str = Field(..., min_length=1)
     provenance_ids: list[str] = Field(..., min_length=1)
 
+    # Расширение SPEC 1: bibliographic traceability and applicability.
+    organization: str | None = None
+    document_id: str | None = None
+    document_version: str | None = None
+    publication_date: str | None = None
+    applicable_body_systems: list[str] = Field(default_factory=list)
+    relevant_metric: str | None = None
+    threshold_if_explicitly_published: dict[str, float] | None = None
+    recommendation: str | None = None
+    scientific_rationale: str | None = None
+    evidence_level: EvidenceLevel | None = None
+    applicability: str | None = None
+    limitations: list[str] = Field(default_factory=list)
+
+
+class LaboratoryResult(ContractModel):
+    """Одно лабораторное измерение с исходными и нормализованными единицами."""
+
+    result_id: str = Field(..., min_length=1)
+    test_name: str = Field(..., min_length=1, description="Original analyte/test name")
+    value: float | None = Field(..., description="Normalized numeric value; null if missing")
+    original_value: str | None = Field(..., description="Unmodified source value")
+    unit: str | None = Field(..., description="Original reported unit")
+    normalized_unit: str | None = Field(..., description="Documented normalized unit; null if ambiguous")
+    sample_type: str | None = None
+    collection_timepoint: str | None = None
+    subject_id: str | None = None
+    source_study_id: str | None = None
+    source_file: str | None = None
+    reference_interval_low: float | None = None
+    reference_interval_high: float | None = None
+    assay_method: str | None = None
+    quality_status: QualityStatus
+    provenance_id: str = Field(..., min_length=1)
+
 
 class LaboratoryPanel(ContractModel):
     """Периодическая лабораторная панель (CBC, CMP, cytokines)."""
@@ -660,6 +842,13 @@ class LaboratoryPanel(ContractModel):
     interpretation: str = Field(..., min_length=1, description="English clinical interpretation")
     data_completeness_pct: Annotated[float, Field(ge=0.0, le=100.0)]
     provenance_ids: list[str] = Field(..., min_length=1)
+
+    # Расширение SPEC 1: individual results and real-source traceability.
+    subject_id: str | None = None
+    source_study_ids: list[str] = Field(default_factory=list)
+    sample_type: str | None = None
+    quality_status: QualityStatus | None = None
+    results_detail: list[LaboratoryResult] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------

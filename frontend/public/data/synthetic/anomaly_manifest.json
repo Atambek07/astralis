@@ -1,0 +1,244 @@
+[
+  {
+    "anomaly_id": "ANOM-A1-01",
+    "astronaut_id": "A1",
+    "detector_id": "DET-01",
+    "label": "Hypercapnic Cabin & Nocturnal Pocket",
+    "onset_utc": "2026-05-01T08:08:00Z",
+    "yellow_utc": "2026-05-01T08:10:00Z",
+    "red_utc": "2026-05-01T08:15:00Z",
+    "peak_utc": "2026-05-01T08:16:00Z",
+    "recovery_utc": "2026-05-01T08:19:00Z",
+    "affected_systems": [
+      "RESPIRATORY_ENV",
+      "NEURO_BEHAVIORAL"
+    ],
+    "description": "Hypercapnic Cabin & Nocturnal Pocket",
+    "source_type": "SYNTHETIC",
+    "provenance_ids": [
+      "PROV-SYN-ANOM-A1-01"
+    ],
+    "scenario_id": "ANOM-A1-01",
+    "anomaly_type": "Hypercapnic Cabin & Nocturnal Pocket",
+    "start_timestamp": "2026-05-01T08:08:00Z",
+    "yellow_timestamp": "2026-05-01T08:10:00Z",
+    "red_timestamp": "2026-05-01T08:15:00Z",
+    "peak_timestamp": "2026-05-01T08:16:00Z",
+    "recovery_timestamp": "2026-05-01T08:19:00Z",
+    "affected_metrics": [
+      "cabin_ppco2",
+      "pvt_slowest10_rt",
+      "hrv_rmssd",
+      "hr",
+      "iop_mmhg",
+      "radiation_dose_rate"
+    ],
+    "expected_triage_status": "RED",
+    "expected_trigger_conditions": [
+      "DET-01 crosses the configured demo threshold."
+    ],
+    "scenario_configuration": {
+      "anomaly_id": "ANOM-A1-01",
+      "detector_id": "DET-01",
+      "label": "Hypercapnic Cabin & Nocturnal Pocket",
+      "start_minute": 8,
+      "end_minute": 18,
+      "target_systems": [
+        "RESPIRATORY_ENV",
+        "NEURO_BEHAVIORAL"
+      ],
+      "onset": "2026-05-01T08:08:00Z",
+      "yellow": "2026-05-01T08:10:00Z",
+      "red": "2026-05-01T08:15:00Z",
+      "peak": "2026-05-01T08:16:00Z",
+      "recovery": "2026-05-01T08:19:00Z"
+    },
+    "scientific_rationale": "Elevated cabin CO2 combined with PVT slowing and HRV suppression models the multi-signal hypercapnic neurocognitive triad.",
+    "evidence_references": [
+      "NASA-STD-3001 [V2 6004]",
+      "OCHMO-TB-004",
+      "ISS Flight Rule B17-5",
+      "OSD-575"
+    ]
+  },
+  {
+    "anomaly_id": "ANOM-A1-02",
+    "astronaut_id": "A1",
+    "detector_id": "DET-03",
+    "label": "SANS Neuro-Ocular & Cephalad Fluid Shift",
+    "onset_utc": "2026-05-01T08:22:00Z",
+    "yellow_utc": "2026-05-01T08:25:00Z",
+    "red_utc": "2026-05-01T08:28:00Z",
+    "peak_utc": "2026-05-01T08:30:00Z",
+    "recovery_utc": "2026-05-01T08:34:00Z",
+    "affected_systems": [
+      "NEURO_OCULAR_SANS"
+    ],
+    "description": "SANS Neuro-Ocular & Cephalad Fluid Shift",
+    "source_type": "SYNTHETIC",
+    "provenance_ids": [
+      "PROV-SYN-ANOM-A1-02"
+    ],
+    "scenario_id": "ANOM-A1-02",
+    "anomaly_type": "SANS Neuro-Ocular & Cephalad Fluid Shift",
+    "start_timestamp": "2026-05-01T08:22:00Z",
+    "yellow_timestamp": "2026-05-01T08:25:00Z",
+    "red_timestamp": "2026-05-01T08:28:00Z",
+    "peak_timestamp": "2026-05-01T08:30:00Z",
+    "recovery_timestamp": "2026-05-01T08:34:00Z",
+    "affected_metrics": [
+      "cabin_ppco2",
+      "pvt_slowest10_rt",
+      "hrv_rmssd",
+      "hr",
+      "iop_mmhg",
+      "radiation_dose_rate"
+    ],
+    "expected_triage_status": "RED",
+    "expected_trigger_conditions": [
+      "DET-03 crosses the configured demo threshold."
+    ],
+    "scenario_configuration": {
+      "anomaly_id": "ANOM-A1-02",
+      "detector_id": "DET-03",
+      "label": "SANS Neuro-Ocular & Cephalad Fluid Shift",
+      "start_minute": 22,
+      "end_minute": 32,
+      "target_systems": [
+        "NEURO_OCULAR_SANS"
+      ],
+      "onset": "2026-05-01T08:22:00Z",
+      "yellow": "2026-05-01T08:25:00Z",
+      "red": "2026-05-01T08:28:00Z",
+      "peak": "2026-05-01T08:30:00Z",
+      "recovery": "2026-05-01T08:34:00Z"
+    },
+    "scientific_rationale": "A rise in intraocular pressure with cephalad fluid shift models the direction of SANS findings; it is not a diagnosis.",
+    "evidence_references": [
+      "NASA HRP SANS Risk",
+      "OSD-815",
+      "OSD-816",
+      "OSD-817",
+      "OSD-818"
+    ]
+  },
+  {
+    "anomaly_id": "ANOM-A1-03",
+    "astronaut_id": "A1",
+    "detector_id": "DET-05",
+    "label": "Circadian Slam-Shift & Hypnotic Residual",
+    "onset_utc": "2026-05-01T08:36:00Z",
+    "yellow_utc": "2026-05-01T08:39:00Z",
+    "red_utc": "2026-05-01T08:43:00Z",
+    "peak_utc": "2026-05-01T08:44:00Z",
+    "recovery_utc": "2026-05-01T08:49:00Z",
+    "affected_systems": [
+      "NEURO_BEHAVIORAL",
+      "ENDOCRINE_METABOLIC"
+    ],
+    "description": "Circadian Slam-Shift & Hypnotic Residual",
+    "source_type": "SYNTHETIC",
+    "provenance_ids": [
+      "PROV-SYN-ANOM-A1-03"
+    ],
+    "scenario_id": "ANOM-A1-03",
+    "anomaly_type": "Circadian Slam-Shift & Hypnotic Residual",
+    "start_timestamp": "2026-05-01T08:36:00Z",
+    "yellow_timestamp": "2026-05-01T08:39:00Z",
+    "red_timestamp": "2026-05-01T08:43:00Z",
+    "peak_timestamp": "2026-05-01T08:44:00Z",
+    "recovery_timestamp": "2026-05-01T08:49:00Z",
+    "affected_metrics": [
+      "cabin_ppco2",
+      "pvt_slowest10_rt",
+      "hrv_rmssd",
+      "hr",
+      "iop_mmhg",
+      "radiation_dose_rate"
+    ],
+    "expected_triage_status": "YELLOW",
+    "expected_trigger_conditions": [
+      "DET-05 crosses the configured demo threshold."
+    ],
+    "scenario_configuration": {
+      "anomaly_id": "ANOM-A1-03",
+      "detector_id": "DET-05",
+      "label": "Circadian Slam-Shift & Hypnotic Residual",
+      "start_minute": 36,
+      "end_minute": 46,
+      "target_systems": [
+        "NEURO_BEHAVIORAL",
+        "ENDOCRINE_METABOLIC"
+      ],
+      "onset": "2026-05-01T08:36:00Z",
+      "yellow": "2026-05-01T08:39:00Z",
+      "red": "2026-05-01T08:43:00Z",
+      "peak": "2026-05-01T08:44:00Z",
+      "recovery": "2026-05-01T08:49:00Z"
+    },
+    "scientific_rationale": "A circadian shift with reduced sleep efficiency and increased PVT lapses models operational fatigue risk.",
+    "evidence_references": [
+      "NLSP RST",
+      "SLEEP zsac006",
+      "PMC7515915"
+    ]
+  },
+  {
+    "anomaly_id": "ANOM-A1-04",
+    "astronaut_id": "A1",
+    "detector_id": "DET-06",
+    "label": "SPE Acute Radiation & GCR Biological Impact",
+    "onset_utc": "2026-05-01T08:48:00Z",
+    "yellow_utc": "2026-05-01T08:48:00Z",
+    "red_utc": "2026-05-01T08:49:00Z",
+    "peak_utc": "2026-05-01T08:50:00Z",
+    "recovery_utc": "2026-05-01T08:57:00Z",
+    "affected_systems": [
+      "IMMUNE_MUSCULOSKELETAL",
+      "ENDOCRINE_METABOLIC"
+    ],
+    "description": "SPE Acute Radiation & GCR Biological Impact",
+    "source_type": "SYNTHETIC",
+    "provenance_ids": [
+      "PROV-SYN-ANOM-A1-04"
+    ],
+    "scenario_id": "ANOM-A1-04",
+    "anomaly_type": "SPE Acute Radiation & GCR Biological Impact",
+    "start_timestamp": "2026-05-01T08:48:00Z",
+    "yellow_timestamp": "2026-05-01T08:48:00Z",
+    "red_timestamp": "2026-05-01T08:49:00Z",
+    "peak_timestamp": "2026-05-01T08:50:00Z",
+    "recovery_timestamp": "2026-05-01T08:57:00Z",
+    "affected_metrics": [
+      "radiation_dose_rate"
+    ],
+    "expected_triage_status": "RED",
+    "expected_trigger_conditions": [
+      "DET-06 crosses the configured demo threshold."
+    ],
+    "scenario_configuration": {
+      "anomaly_id": "ANOM-A1-04",
+      "detector_id": "DET-06",
+      "label": "SPE Acute Radiation & GCR Biological Impact",
+      "start_minute": 48,
+      "end_minute": 56,
+      "target_systems": [
+        "IMMUNE_MUSCULOSKELETAL",
+        "ENDOCRINE_METABOLIC"
+      ],
+      "onset": "2026-05-01T08:48:00Z",
+      "yellow": "2026-05-01T08:48:00Z",
+      "red": "2026-05-01T08:49:00Z",
+      "peak": "2026-05-01T08:50:00Z",
+      "recovery": "2026-05-01T08:57:00Z"
+    },
+    "scientific_rationale": "A transient rise in dose rate models an acute solar particle event and requires the hard radiation override.",
+    "evidence_references": [
+      "NASA-STD-3001 [V1 4029]",
+      "OSD-977",
+      "OSD-968",
+      "OSD-898",
+      "OSD-989"
+    ]
+  }
+]

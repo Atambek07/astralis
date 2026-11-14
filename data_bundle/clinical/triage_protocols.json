@@ -1,0 +1,465 @@
+[
+  {
+    "protocol_id": "PROT-CO2",
+    "title": "Elevated cabin CO2 response",
+    "severity": "HIGH",
+    "trigger_condition": "Cabin ppCO2 is at or above the configured warning threshold, or the multi-signal triad is active.",
+    "steps": [
+      "Confirm the cabin CO2 reading and check that the sensor is not in a known dead spot.",
+      "Increase ventilation and verify the carbon-dioxide removal system is operating.",
+      "Move the crew member to a well-ventilated area and repeat cognitive and vital-sign checks.",
+      "If CO2 remains high or symptoms worsen, reduce activity and notify the ground team."
+    ],
+    "escalate_if": [
+      "ppCO2 at or above 7.6 mmHg",
+      "New confusion, severe headache, or loss of consciousness"
+    ],
+    "citation": "NASA-STD-3001 [V2 6004]; OCHMO-TB-004; ISS Flight Rule B17-5",
+    "provenance_ids": [
+      "PROV-PROTOCOL-PROT-CO2"
+    ],
+    "applicable_detector_ids": [
+      "DET-01"
+    ],
+    "applicable_body_systems": [
+      "RESPIRATORY_ENV",
+      "NEURO_BEHAVIORAL"
+    ],
+    "trigger_conditions": [
+      "Cabin ppCO2 is at or above the configured warning threshold, or the multi-signal triad is active."
+    ],
+    "triage_status": "RED",
+    "immediate_actions": [
+      "Confirm the cabin CO2 reading and check that the sensor is not in a known dead spot.",
+      "Increase ventilation and verify the carbon-dioxide removal system is operating."
+    ],
+    "monitoring_instructions": [
+      "Move the crew member to a well-ventilated area and repeat cognitive and vital-sign checks.",
+      "If CO2 remains high or symptoms worsen, reduce activity and notify the ground team."
+    ],
+    "escalation_conditions": [
+      "ppCO2 at or above 7.6 mmHg",
+      "New confusion, severe headache, or loss of consciousness"
+    ],
+    "communication_requirements": [
+      "Contact the ground flight surgeon; use plain language and include the time of onset."
+    ],
+    "contraindications_if_known": [
+      "Do not delay emergency stabilization to complete documentation."
+    ],
+    "source_references": [
+      "NASA-STD-3001 [V2 6004]; OCHMO-TB-004; ISS Flight Rule B17-5"
+    ],
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Research prototype; not a medical device.",
+      "A flight surgeon retains clinical authority."
+    ]
+  },
+  {
+    "protocol_id": "PROT-SANS",
+    "title": "Possible SANS visual or pressure change",
+    "severity": "HIGH",
+    "trigger_condition": "IOP is elevated, visual symptoms are reported, or the fluid-shift index is high.",
+    "steps": [
+      "Ask the crew member to describe visual changes and check both eyes separately.",
+      "Repeat the IOP measurement and record the method and time.",
+      "Limit head-down activities and review fluid intake and sleep positioning.",
+      "Notify the flight surgeon and continue serial ocular and neurological checks."
+    ],
+    "escalate_if": [
+      "Sudden vision loss",
+      "Severe headache with vomiting",
+      "IOP at or above 25 mmHg"
+    ],
+    "citation": "NASA HRP SANS Risk; OSDR OSD-815..818",
+    "provenance_ids": [
+      "PROV-PROTOCOL-PROT-SANS"
+    ],
+    "applicable_detector_ids": [
+      "DET-03"
+    ],
+    "applicable_body_systems": [
+      "NEURO_OCULAR_SANS"
+    ],
+    "trigger_conditions": [
+      "IOP is elevated, visual symptoms are reported, or the fluid-shift index is high."
+    ],
+    "triage_status": "YELLOW",
+    "immediate_actions": [
+      "Ask the crew member to describe visual changes and check both eyes separately.",
+      "Repeat the IOP measurement and record the method and time."
+    ],
+    "monitoring_instructions": [
+      "Limit head-down activities and review fluid intake and sleep positioning.",
+      "Notify the flight surgeon and continue serial ocular and neurological checks."
+    ],
+    "escalation_conditions": [
+      "Sudden vision loss",
+      "Severe headache with vomiting",
+      "IOP at or above 25 mmHg"
+    ],
+    "communication_requirements": [
+      "Contact the ground flight surgeon; use plain language and include the time of onset."
+    ],
+    "contraindications_if_known": [
+      "Do not delay emergency stabilization to complete documentation."
+    ],
+    "source_references": [
+      "NASA HRP SANS Risk; OSDR OSD-815..818"
+    ],
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Research prototype; not a medical device.",
+      "A flight surgeon retains clinical authority."
+    ]
+  },
+  {
+    "protocol_id": "PROT-ORTHO",
+    "title": "Orthostatic intolerance or presyncope",
+    "severity": "CRITICAL",
+    "trigger_condition": "Systolic blood pressure falls by 20 mmHg, heart rate rises by 30 bpm after a posture change, or presyncope occurs.",
+    "steps": [
+      "Lay the crew member down and elevate the legs if safe to do so.",
+      "Check airway, breathing, circulation, and blood pressure again.",
+      "Do not allow standing or EVA until symptoms resolve and the ground team concurs.",
+      "Record the orthostatic challenge and response for the flight surgeon."
+    ],
+    "escalate_if": [
+      "Systolic blood pressure below 90 mmHg with heart rate above 110 bpm",
+      "Loss of consciousness",
+      "Chest pain"
+    ],
+    "citation": "NASA HRP Cardiovascular Adaptations Risk; NLSP DSO 463/602",
+    "provenance_ids": [
+      "PROV-PROTOCOL-PROT-ORTHO"
+    ],
+    "applicable_detector_ids": [
+      "DET-04"
+    ],
+    "applicable_body_systems": [
+      "CARDIOVASCULAR"
+    ],
+    "trigger_conditions": [
+      "Systolic blood pressure falls by 20 mmHg, heart rate rises by 30 bpm after a posture change, or presyncope occurs."
+    ],
+    "triage_status": "RED",
+    "immediate_actions": [
+      "Lay the crew member down and elevate the legs if safe to do so.",
+      "Check airway, breathing, circulation, and blood pressure again."
+    ],
+    "monitoring_instructions": [
+      "Do not allow standing or EVA until symptoms resolve and the ground team concurs.",
+      "Record the orthostatic challenge and response for the flight surgeon."
+    ],
+    "escalation_conditions": [
+      "Systolic blood pressure below 90 mmHg with heart rate above 110 bpm",
+      "Loss of consciousness",
+      "Chest pain"
+    ],
+    "communication_requirements": [
+      "Contact the ground flight surgeon; use plain language and include the time of onset."
+    ],
+    "contraindications_if_known": [
+      "Do not delay emergency stabilization to complete documentation."
+    ],
+    "source_references": [
+      "NASA HRP Cardiovascular Adaptations Risk; NLSP DSO 463/602"
+    ],
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Research prototype; not a medical device.",
+      "A flight surgeon retains clinical authority."
+    ]
+  },
+  {
+    "protocol_id": "PROT-SLEEP",
+    "title": "Circadian shift and sleep disruption",
+    "severity": "MODERATE",
+    "trigger_condition": "Sleep efficiency is below 89.2%, sleep duration is below 6 hours, or PVT lapses increase.",
+    "steps": [
+      "Review the sleep schedule and light exposure for the previous 24 hours.",
+      "Protect a consolidated sleep period and reduce non-essential workload.",
+      "Repeat the PVT after a rest opportunity and record the result.",
+      "If fatigue persists, notify the ground team and review countermeasures."
+    ],
+    "escalate_if": [
+      "PVT lapses at or above 6",
+      "Severe mood change or inability to perform duties"
+    ],
+    "citation": "NASA HRP Sleep Risk; SLEEP zsac006; PMC7515915",
+    "provenance_ids": [
+      "PROV-PROTOCOL-PROT-SLEEP"
+    ],
+    "applicable_detector_ids": [
+      "DET-05"
+    ],
+    "applicable_body_systems": [
+      "NEURO_BEHAVIORAL"
+    ],
+    "trigger_conditions": [
+      "Sleep efficiency is below 89.2%, sleep duration is below 6 hours, or PVT lapses increase."
+    ],
+    "triage_status": "YELLOW",
+    "immediate_actions": [
+      "Review the sleep schedule and light exposure for the previous 24 hours.",
+      "Protect a consolidated sleep period and reduce non-essential workload."
+    ],
+    "monitoring_instructions": [
+      "Repeat the PVT after a rest opportunity and record the result.",
+      "If fatigue persists, notify the ground team and review countermeasures."
+    ],
+    "escalation_conditions": [
+      "PVT lapses at or above 6",
+      "Severe mood change or inability to perform duties"
+    ],
+    "communication_requirements": [
+      "Contact the ground flight surgeon; use plain language and include the time of onset."
+    ],
+    "contraindications_if_known": [
+      "Do not delay emergency stabilization to complete documentation."
+    ],
+    "source_references": [
+      "NASA HRP Sleep Risk; SLEEP zsac006; PMC7515915"
+    ],
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Research prototype; not a medical device.",
+      "A flight surgeon retains clinical authority."
+    ]
+  },
+  {
+    "protocol_id": "PROT-RAD",
+    "title": "Acute radiation dose-rate event",
+    "severity": "CRITICAL",
+    "trigger_condition": "Dose rate is at or above 1.0 mSv/h, daily dose is at or above 2.0 mSv, or cumulative dose reaches 80% of the demo budget.",
+    "steps": [
+      "Confirm the radiation reading and identify the affected location.",
+      "Move the crew to the best-shielded habitable area and pause EVA.",
+      "Record the time, dose rate, and cumulative dose for the ground team.",
+      "Continue monitoring and follow the mission radiation-response plan."
+    ],
+    "escalate_if": [
+      "Sustained dose rate at or above 1.0 mSv/h",
+      "Cumulative dose at or above 480 mSv",
+      "Any acute radiation symptoms"
+    ],
+    "citation": "NASA-STD-3001 [V1 4029]; NASA HRP Radiation-Induced Cancer Risk",
+    "provenance_ids": [
+      "PROV-PROTOCOL-PROT-RAD"
+    ],
+    "applicable_detector_ids": [
+      "DET-06"
+    ],
+    "applicable_body_systems": [
+      "IMMUNE_MUSCULOSKELETAL",
+      "ENDOCRINE_METABOLIC"
+    ],
+    "trigger_conditions": [
+      "Dose rate is at or above 1.0 mSv/h, daily dose is at or above 2.0 mSv, or cumulative dose reaches 80% of the demo budget."
+    ],
+    "triage_status": "RED",
+    "immediate_actions": [
+      "Confirm the radiation reading and identify the affected location.",
+      "Move the crew to the best-shielded habitable area and pause EVA."
+    ],
+    "monitoring_instructions": [
+      "Record the time, dose rate, and cumulative dose for the ground team.",
+      "Continue monitoring and follow the mission radiation-response plan."
+    ],
+    "escalation_conditions": [
+      "Sustained dose rate at or above 1.0 mSv/h",
+      "Cumulative dose at or above 480 mSv",
+      "Any acute radiation symptoms"
+    ],
+    "communication_requirements": [
+      "Contact the ground flight surgeon; use plain language and include the time of onset."
+    ],
+    "contraindications_if_known": [
+      "Do not delay emergency stabilization to complete documentation."
+    ],
+    "source_references": [
+      "NASA-STD-3001 [V1 4029]; NASA HRP Radiation-Induced Cancer Risk"
+    ],
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Research prototype; not a medical device.",
+      "A flight surgeon retains clinical authority."
+    ]
+  },
+  {
+    "protocol_id": "PROT-IMMUNE",
+    "title": "Possible immune or inflammatory change",
+    "severity": "MODERATE",
+    "trigger_condition": "Laboratory inflammatory markers trend upward or the crew member reports new symptoms.",
+    "steps": [
+      "Review recent laboratory trends and compare them with the pre-flight pattern.",
+      "Check temperature, skin, respiratory, and gastrointestinal symptoms.",
+      "Maintain infection-control practices and avoid unnecessary exposure.",
+      "Notify the flight surgeon for interpretation; do not self-treat."
+    ],
+    "escalate_if": [
+      "Fever with systemic symptoms",
+      "Rapidly rising inflammatory markers",
+      "Any suspected infection in a closed habitat"
+    ],
+    "citation": "NASA HRP Immune Risk; OSDR OSD-570/575/656",
+    "provenance_ids": [
+      "PROV-PROTOCOL-PROT-IMMUNE"
+    ],
+    "applicable_detector_ids": [
+      "DET-05"
+    ],
+    "applicable_body_systems": [
+      "IMMUNE_MUSCULOSKELETAL"
+    ],
+    "trigger_conditions": [
+      "Laboratory inflammatory markers trend upward or the crew member reports new symptoms."
+    ],
+    "triage_status": "YELLOW",
+    "immediate_actions": [
+      "Review recent laboratory trends and compare them with the pre-flight pattern.",
+      "Check temperature, skin, respiratory, and gastrointestinal symptoms."
+    ],
+    "monitoring_instructions": [
+      "Maintain infection-control practices and avoid unnecessary exposure.",
+      "Notify the flight surgeon for interpretation; do not self-treat."
+    ],
+    "escalation_conditions": [
+      "Fever with systemic symptoms",
+      "Rapidly rising inflammatory markers",
+      "Any suspected infection in a closed habitat"
+    ],
+    "communication_requirements": [
+      "Contact the ground flight surgeon; use plain language and include the time of onset."
+    ],
+    "contraindications_if_known": [
+      "Do not delay emergency stabilization to complete documentation."
+    ],
+    "source_references": [
+      "NASA HRP Immune Risk; OSDR OSD-570/575/656"
+    ],
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Research prototype; not a medical device.",
+      "A flight surgeon retains clinical authority."
+    ]
+  },
+  {
+    "protocol_id": "PROT-DECONDITIONING",
+    "title": "Cardiorespiratory deconditioning",
+    "severity": "HIGH",
+    "trigger_condition": "Three or more missed ARED days, VO2max below 36.5 mL/kg/min, or RQ below 0.92.",
+    "steps": [
+      "Review ARED adherence and any symptoms limiting exercise.",
+      "Resume the prescribed exercise countermeasure when safe.",
+      "Check hydration and nutrition intake and record RQ if available.",
+      "Notify the ground team if VO2max or RQ remains outside the mission threshold."
+    ],
+    "escalate_if": [
+      "VO2max below 34 mL/kg/min",
+      "RQ below 0.88",
+      "Syncope or chest pain during exercise"
+    ],
+    "citation": "NASA-STD-3001 [V1 4017-4020]; NASA HRP Reduced Fitness Risk",
+    "provenance_ids": [
+      "PROV-PROTOCOL-PROT-DECONDITIONING"
+    ],
+    "applicable_detector_ids": [
+      "DET-07"
+    ],
+    "applicable_body_systems": [
+      "CARDIOVASCULAR",
+      "IMMUNE_MUSCULOSKELETAL"
+    ],
+    "trigger_conditions": [
+      "Three or more missed ARED days, VO2max below 36.5 mL/kg/min, or RQ below 0.92."
+    ],
+    "triage_status": "YELLOW",
+    "immediate_actions": [
+      "Review ARED adherence and any symptoms limiting exercise.",
+      "Resume the prescribed exercise countermeasure when safe."
+    ],
+    "monitoring_instructions": [
+      "Check hydration and nutrition intake and record RQ if available.",
+      "Notify the ground team if VO2max or RQ remains outside the mission threshold."
+    ],
+    "escalation_conditions": [
+      "VO2max below 34 mL/kg/min",
+      "RQ below 0.88",
+      "Syncope or chest pain during exercise"
+    ],
+    "communication_requirements": [
+      "Contact the ground flight surgeon; use plain language and include the time of onset."
+    ],
+    "contraindications_if_known": [
+      "Do not delay emergency stabilization to complete documentation."
+    ],
+    "source_references": [
+      "NASA-STD-3001 [V1 4017-4020]; NASA HRP Reduced Fitness Risk"
+    ],
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Research prototype; not a medical device.",
+      "A flight surgeon retains clinical authority."
+    ]
+  },
+  {
+    "protocol_id": "PROT-BEHAVIORAL",
+    "title": "Behavioral health concern",
+    "severity": "MODERATE",
+    "trigger_condition": "The crew member reports persistent stress, mood change, or difficulty performing duties.",
+    "steps": [
+      "Find a private moment and ask open, non-judgmental questions.",
+      "Reduce non-essential workload and protect sleep and communication time.",
+      "Record the concern and notify the flight surgeon or behavioral-health support.",
+      "Maintain crew safety watch and do not leave the person alone if risk is suspected."
+    ],
+    "escalate_if": [
+      "Any self-harm or safety concern",
+      "Disorientation",
+      "Inability to perform critical duties"
+    ],
+    "citation": "NASA HRP Behavioral Conditions and Psychiatric Disorders Risk",
+    "provenance_ids": [
+      "PROV-PROTOCOL-PROT-BEHAVIORAL"
+    ],
+    "applicable_detector_ids": [
+      "DET-05"
+    ],
+    "applicable_body_systems": [
+      "NEURO_BEHAVIORAL"
+    ],
+    "trigger_conditions": [
+      "The crew member reports persistent stress, mood change, or difficulty performing duties."
+    ],
+    "triage_status": "YELLOW",
+    "immediate_actions": [
+      "Find a private moment and ask open, non-judgmental questions.",
+      "Reduce non-essential workload and protect sleep and communication time."
+    ],
+    "monitoring_instructions": [
+      "Record the concern and notify the flight surgeon or behavioral-health support.",
+      "Maintain crew safety watch and do not leave the person alone if risk is suspected."
+    ],
+    "escalation_conditions": [
+      "Any self-harm or safety concern",
+      "Disorientation",
+      "Inability to perform critical duties"
+    ],
+    "communication_requirements": [
+      "Contact the ground flight surgeon; use plain language and include the time of onset."
+    ],
+    "contraindications_if_known": [
+      "Do not delay emergency stabilization to complete documentation."
+    ],
+    "source_references": [
+      "NASA HRP Behavioral Conditions and Psychiatric Disorders Risk"
+    ],
+    "evidence_level": "NASA_TECHNICAL_GUIDANCE",
+    "limitations": [
+      "Research prototype; not a medical device.",
+      "A flight surgeon retains clinical authority."
+    ]
+  }
+]
