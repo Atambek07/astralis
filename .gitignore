@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Local OSDR cache (large, regenerable)
+data_pipeline/cache/
+
+# OS/editor
+.DS_Store
+*.swp
