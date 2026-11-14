@@ -311,7 +311,7 @@ All routes currently return `501` until SPEC 2.
 
 ```bash
 # Backend
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r backend/requirements.txt -r data_pipeline/requirements.txt
 
@@ -324,7 +324,51 @@ npm run dev
 pytest -q
 ```
 
-Useful Make targets: `setup`, `data`, `backend`, `frontend`, `test`, `dev`.
+Useful Make targets: `setup`, `data`, `backend`, `frontend`, `simulate`, `test`, `dev`.
+
+### Simulation engine
+
+Run the 60-minute simulation demonstration:
+
+```bash
+make simulate
+```
+
+Equivalent direct command:
+
+```bash
+python -m simulation_engine.cli \
+  --duration-seconds 3600 \
+  --internal-step 1.0 \
+  --output-step 1.0 \
+  --export-dir simulation_exports \
+  --format jsonl \
+  --summary
+```
+
+Generate a 180-day historical simulation:
+
+```bash
+python -m simulation_engine.cli \
+  --duration-seconds 15552000 \
+  --internal-step 300 \
+  --output-step 300 \
+  --format jsonl \
+  --summary
+```
+
+Documentation:
+
+- `docs/SIMULATION_ENGINE_AUDIT.md`
+- `docs/SIMULATION_ENGINE_ARCHITECTURE.md`
+- `docs/PHYSIOLOGICAL_MODELS.md`
+- `docs/MULTISCALE_SIMULATION.md`
+- `docs/SCENARIO_CATALOG.md`
+- `docs/COUNTERMEASURE_MODELS.md`
+- `docs/SIMULATION_VALIDATION.md`
+- `docs/SIMULATION_API.md`
+- `docs/SIMULATION_DEMO.md`
+- `docs/SIMULATION_ENGINE_FINAL_REPORT.md`
 
 ---
 

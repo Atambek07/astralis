@@ -4,7 +4,7 @@
 PY := .venv/bin/python
 PIP := .venv/bin/pip
 
-.PHONY: setup data backend frontend test dev clean
+.PHONY: setup data backend frontend simulate test dev clean
 
 # Создать окружение и установить все зависимости (Python + Node).
 setup:
@@ -18,9 +18,17 @@ setup:
 data:
 	$(PY) -m data_pipeline.build_offline_bundle
 
+# Запустить демонстрацию гибридного симулятора.
+simulate:
+	$(PY) -m simulation_engine.cli --duration-seconds 3600 --export-dir simulation_exports --format jsonl --summary
+
 # Запустить FastAPI на порту 8000.
 backend:
 	$(PY) -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
+
+# Запустить демонстрацию гибридного симулятора.
+simulate:
+	$(PY) -m simulation_engine.cli --duration-seconds 3600 --export-dir simulation_exports --format jsonl --summary
 
 # Запустить Vite dev-server на порту 5173.
 frontend:
